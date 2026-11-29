@@ -195,6 +195,60 @@ Recomendación:
   o es el cupo/condición del script — a verificar).
 - 3.ª entrega: 29/11/2026.
 
+### 3.ª entrega (29/11/2026, datos del 22/11 al 29/11 10:00)
+
+| Día | Sol (FV) | Nubes | T ext. media / máx. | Horas filtro | kWh filtro | kWh riego | Pileta al arrancar (mañana) |
+|---|---|---|---|---|---|---|---|
+| 22/11 | 29,4 kWh | 69 % | 17,7 / 24,9 °C | 0,2 | 0,2 | 1,4 | sin lectura (cortes de 3 min) |
+| 23/11 | 36,0 kWh | 38 % | 19,8 / 26,7 °C | 0,2 | 0,2 | 2,5 | sin lectura |
+| 24/11 | 34,8 kWh | 36 % | 18,7 / 27,2 °C | 0,2 | 0,2 | 2,5 | sin lectura |
+| 25/11 | 37,7 kWh | 1 % | 16,7 / 27,0 °C | ≈ 6,4 | 6,1 | 2,5 | 21,7 °C |
+| 26/11 | 37,8 kWh | 0 % | 15,5 / 22,9 °C | ≈ 6,4 | 6,1 | 2,5 | 22,7 °C (**+1,0**) |
+| 27/11 | 36,2 kWh | 0 % | 21,4 / 31,0 °C | ≈ 6,2 | 5,9 | 2,5 | 24,3 °C (**+1,6**) |
+| 28/11 | 30,7 kWh | 17 % | 24,3 / 33,0 °C | ≈ 5,0 | 4,5 | 2,2 | 27,0 °C (arrancó 11:44, ya con sol: sobrestima) |
+
+Hallazgos:
+
+1. **El filtro volvió a andar el 25/11, pero no porque se arreglara el nivel:** el flotante
+   `switch.nivel_skimmer_switch_1` quedó **no disponible** desde el 25/11 2:10 (antes marcaba
+   BAJO desde el 17/11). Con el flotante no disponible, la protección "sin agua en skimmer" no
+   actúa (exige `off`), así que la bomba ya no se corta… pero **tampoco protege**. El llenado
+   automático sigue apagado y la electroválvula no abrió en todo el período (18 días sin
+   reponer). Revisar en el lugar el nivel, el flotante (¿sin pila / sin señal?) y si la bomba
+   chupa aire.
+2. Con el flotante no disponible, "Colector Solar Encendido" tampoco puede arrancar (pide el
+   flotante en alto). El calentamiento de estos días salió del filtro periódico de las 10:30,
+   que al terminar sus 30 min sigue andando mientras la diferencia supere 2,5 °C. Por eso la
+   bomba anduvo 10:30 → 16:25/16:54/16:44 de corrido: el apagado a 2,5 °C cortó a la tarde,
+   cuando el colector ya no aportaba. Sin ciclado, salvo 3 cortes/arranques el 27/11 15:40–15:42
+   (alrededor del umbral) y una marcha 18:36–19:10 el 28/11 sin automatización conocida
+   (¿manual?).
+3. **Filtro periódico de las 9:00:** el horario `schedule.filtradodiario` ya **no tiene el tramo
+   de las 9:00**; el primer evento es a las 10:30 (lo editó alguien entre el 16 y el 17/11). Era
+   lo recomendado en la 1.ª entrega. El 28/11 no arrancó a las 10:30 (arrancó a las 11:44):
+   coincide con un reinicio de HA o de las integraciones esa tarde (16:07, varias entidades no
+   disponibles); a seguir.
+4. **Ganancia con sol pleno (25–27/11, 0 % nubes, FV ≈ 37 kWh): +1,0 y +1,6 °C por día** con
+   ≈ 6 kWh de bomba. Igual que la 1.ª entrega (+1,4 a +1,8 °C).
+
+Costo de climatizar (día de sol pleno, bomba ≈ 6,2 h):
+
+| | kWh | A 125,75 $/kWh | A ≈ 375 $/kWh |
+|---|---|---|---|
+| Día completo | ≈ 6,0 | ≈ $ 755 | ≈ $ 2.250 |
+| Lo que excede al filtrado mínimo de 4 h | ≈ 2,2 | ≈ $ 275 | ≈ $ 825 |
+| Por °C ganado | ≈ 4,6 | ≈ $ 580 | ≈ $ 1.730 |
+
+Recomendación:
+- **Urgente:** revisar el flotante del skimmer (no disponible) y el nivel de la pileta; la
+  bomba anda sin protección. Si la prueba del balde terminó, encender el llenado.
+- Diferenciales: **mantener 7 °C / 2,5 °C**. El apagado corta bien a la tarde y no hubo ciclado
+  sostenido.
+- Cuando el flotante vuelva, el colector va a poder arrancar antes de las 10:30 en días de sol:
+  la ganancia por día debería subir un poco.
+- Costo para cobrar: ≈ 2–3 kWh por día de sol sobre el filtrado mínimo (dentro de los 40 kWh/día).
+- 4.ª y última entrega: 6/12/2026 (resumen final y propuesta definitiva).
+
 ## Pendiente: prueba de pérdida de la pileta (balde)
 
 Para hacer en otra visita. Antes de empezar, **pausar el llenado automático** (automatización
