@@ -215,3 +215,15 @@ Los archivos de configuración de esta casa que se versionen van en `casas/costa
   `automation.colector_solar_pausa_mientras_no_hay_nadie` (la que lo reactiva por calendario); bomba e
   ionizador en off. Para volver: prender esas automatizaciones. Antes del 17/12 (precalentamiento
   para el 20/12) hay que reactivar el colector.
+
+## Cortes de luz (30/11/2026)
+
+- Sensor de luz de la Cooperativa: `binary_sensor.shelly_escenas_input_0` (off = sin luz).
+- `automation.cortes_de_luz_avisar_y_registrar`: Telegram al cortarse, cada hora mientras dura y al
+  volver; registra en `counter.cortes_de_luz_cantidad`, `input_number.cortes_de_luz_minutos_acumulados`,
+  `input_number.ultimo_corte_de_luz_duracion`, `input_datetime.ultimo_corte_de_luz_inicio` e
+  `input_boolean.corte_de_luz_en_curso`. Si HA arranca en medio de un corte, lo toma como inicio.
+- El 28/11 HA se reinició al cortarse la luz (el ahorro corrió 1 min tarde, al arrancar): revisar que
+  el equipo de HA y el Nest Wifi estén en tomas respaldados por las baterías.
+- `automation.corte_de_energia_guardar_y_apagar_estados` ahora apaga los 9 termostatos (antes 3).
+  Cargados a mano los cortes previos: 25/11 02:10–03:55 y 28/11 16:07–18:35 (253 min en total).
