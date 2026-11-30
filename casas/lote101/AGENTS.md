@@ -97,3 +97,12 @@ Los archivos de configuración de esta casa que se versionen van en `casas/lote1
   lo prende o apaga con el control remoto, hay que igualar HA con `hpa4911.set_assumed_hvac_mode`
   (no manda nada al aire).
 
+
+## Riego extra del frente en días de calor (30/11/2026)
+
+- Con varios días de calor el césped del frente (vereda) se seca; el fondo no (queda húmedo).
+- `automation.riego_frente_extra_en_dias_de_calor`: a las 13:30 y 19:00, si la máxima pronosticada de
+  hoy (`weather.forecast_casa`) llega a `input_number.riego_frente_extra_umbral_calor` (29 °C), corre
+  `script.riego_frente_corto` (solo frente, `input_number.riego_frente_extra_minutos` = 6 min).
+  Respeta "saltar riego hoy", bloqueo y previsión de lluvia, corte de luz y riego en curso.
+- El riego semanal (`schedule.riego_semanal` → `script.riego_frente_y_fondo_periodico`) sigue igual.
