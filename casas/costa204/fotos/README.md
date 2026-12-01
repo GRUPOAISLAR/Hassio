@@ -236,3 +236,6 @@ Para pedir una foto, usá el nombre del archivo o el del [glosario](../glosario.
 | [aire-york-placa-conector-wifi-3.jpg](aire-york-placa-conector-wifi-3.jpg) | Aire York: conector de la placa (otro ángulo) |
 | [aire-york-placa-conector-wifi-4.jpg](aire-york-placa-conector-wifi-4.jpg) | Aire York: conectores CN de la placa, serigrafía |
 | [aire-york-placa-conector-wifi-5.jpg](aire-york-placa-conector-wifi-5.jpg) | Aire York: conector de 4 pines, serigrafía |
+
+- `pileta-nivel-corte-luz-playa-2026-12-01.jpg`: nivel al que bajó la pileta sola (al ras de la luz de la playa).
+- `pileta-nivel-corte-esquina-2026-12-01.jpg`: mismo nivel visto desde la esquina, con el clorador flotante.

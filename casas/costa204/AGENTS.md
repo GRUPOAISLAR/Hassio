@@ -237,3 +237,17 @@ Los archivos de configuración de esta casa que se versionen van en `casas/costa
   nunca apaga, aunque la alarma esté armada.
 - `automation.alarma_desactivar_al_pasar_a_presente`: al pasar a Presente (o si HA arranca en
   Presente) desarma Alarmo y avisa por Telegram.
+
+### Nivel de corte (01/12/2026)
+
+- Con el filtro y el desborde cerrados (27/11 al 01/12) la pileta bajó hasta quedar **al ras del borde
+  inferior de la luz de la playa** (el agua toca la parte de abajo del aro de la luz). Fotos:
+  `fotos/pileta-nivel-corte-luz-playa-2026-12-01.jpg` y `fotos/pileta-nivel-corte-esquina-2026-12-01.jpg`.
+- Lectura: la pérdida (además de la evaporación) está a la altura de la luz de la playa: su nicho, el
+  pasacable o el caño de la luz. Matías ya la había señalado como sospechosa. Por debajo de ese nivel
+  solo baja por evaporación (~6 mm/día).
+- Pendiente: revisar el nicho y el caño de la luz de la playa (sellado del pasacable). Hasta repararla,
+  cada vez que el agua esté por arriba de la luz va a perder por ahí.
+- 01/12: se reactivaron filtrado, colector solar y llenado automático para la llegada de inquilinos.
+  La electroválvula de llenado (`switch.sonoff_1001d8d053_1`, tablero de riego y llenado) estaba sin
+  conexión desde el 29/11 y el flotante Tuya (`switch.nivel_skimmer_switch_1`) desde el corte del 28/11.
