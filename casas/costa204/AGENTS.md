@@ -272,3 +272,20 @@ Los archivos de configuración de esta casa que se versionen van en `casas/costa
 - Ojo: "Riego" (`switch.sonoff_100187166b_*`) y "Tablero Riego Llenado Pileta"
   (`switch.sonoff_1001d8d053_*`) son equipos distintos. El 01/12 el riego andaba y el que estaba
   caído era solo el de llenado (desde el 29/11).
+
+## Red Zigbee (ZHA), relevada el 01/12/2026
+
+- Coordinador Sonoff Zigbee 3.0 Dongle Plus (EZSP, EmberZNet 6.10.3, viejo), **canal 25**: el más limpio
+  según el escaneo de energía (4 %). No choca con el Nest Wifi: no cambiarlo.
+- Routers: NSPanel Pro de la cocina (bueno), SONOFF 01MINIZB en un cargador USB de la mesa de luz de la
+  suite (desde el 11/11; en HA figura en hall planta baja por error), ZB-SW01 del lavadero (enlace débil) y
+  ZB-SW01 del pasillo de dormitorios (**casi aislado**, LQI 24).
+- Caídos: el TH01 de la suite desde el **09/02/2026** (perdió el vínculo con la pila al ~88 %; re-emparejarlo
+  cerca del 01MINIZB). MS01 del acceso peatonal y de la galería con la pila agotada (2025); MS01 del
+  semicubierto lateral desde el 28/02/2026; botón WB01 y un DS01 sin nombre, de 2024-2025.
+- Recomendado: un router enchufado bueno en el hall de dormitorios (S60ZBTPF / S26R2ZB, o ZBMINI-R2 con
+  neutro), alargue USB para el coordinador y, más adelante, actualizar el firmware a EmberZNet 7.4.x
+  (con backup de ZHA). Tiempos de espera de ZHA por defecto (2 h a red, 6 h a batería): bien así.
+- `automation.vigilante_sensores_zigbee`: Telegram si un sensor de temperatura de los baños, el H&T de la
+  suite, el SNZB-02D del estar o el sensor de luz quedan caídos más de 3 h, si un ZB-SW01 se cae más de
+  30 min, si una batería Zigbee baja de 15 %, y resumen a las 9:01.
