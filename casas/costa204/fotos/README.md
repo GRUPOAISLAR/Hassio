@@ -241,3 +241,4 @@ Para pedir una foto, usá el nombre del archivo o el del [glosario](../glosario.
 - `pileta-nivel-corte-esquina-2026-12-01.jpg`: mismo nivel visto desde la esquina, con el clorador flotante.
 
 - `tablero-riego-llenado-2026-12-01.jpg`: tablero de riego y llenado (exterior). Térmica C20 general; Sonoff 4CHR3 "Riego" (circuitos 1 a 4, contactores Etheos 1-4); Sonoff TH16 "Bomba" (bomba sumergible); módulo "5" con contactor 5; Sonoff Dual R3 a la derecha (rótulo viejo "Acceso peatonal / Reserva vehicular", marcado "SU") = probable "Tablero Riego Llenado Pileta" (llenado + estacas frente); transformador 220 V → 12-24 V de las electroválvulas.
+- `tablero-riego-llenado-tapa-2026-12-01.jpg`: tapa del tablero de riego: "Línea 24 V AC", contactores 1 a 4 = circuitos de riego 1 a 4, contactor 5 = llenado de pileta.
