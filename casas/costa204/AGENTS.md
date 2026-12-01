@@ -308,3 +308,7 @@ Los archivos de configuración de esta casa que se versionen van en `casas/costa
   solo lo hace de abril a octubre.
 - `script.bienvenida_inquilino`: si `input_text.inquilino_nombre` es el nombre de la reserva
   ("Airbnb <código>", porque el iCal de Airbnb no trae el nombre del huésped), saluda sin nombre.
+- Códigos de las puertas: la principal (Tuya, `pyscript.cerradura_crear_clave_personalizada`) acepta
+  **exactamente 7 dígitos** (probado el 01/12/2026: "la clave tiene que tener exactamente 7 dígitos").
+  Por eso el "código de la puerta sugerido" de Airbnb (4 dígitos) no sirve: se usa el que genera
+  `script.huesped_generar_acceso` y se manda por el chat de Airbnb.
