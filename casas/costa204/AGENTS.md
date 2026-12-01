@@ -299,3 +299,12 @@ Los archivos de configuración de esta casa que se versionen van en `casas/costa
 - `media_player.tv_chromecast` y `camera.camara_entrada`: el área pasó de la entidad al dispositivo.
 - Pendiente a mano, con un reinicio: borrar el bloque `http:` de `configuration.yaml` (ya migrado a la UI),
   pasar el perfil TLS a "Intermediate v6" y desinstalar del Marketplace `openrgb-ha` (archivado, sin uso).
+
+## Modos y bienvenida (01/12/2026)
+
+- `input_select.modo_casa` tenía `initial: Presente`, así que cada reinicio de HA pisaba el modo; se quitó
+  y ahora restaura el último valor (importante con inquilinos).
+- `automation.startup_restaurar_modo_climatizacion_invierno` forzaba Invierno en cada reinicio; ahora
+  solo lo hace de abril a octubre.
+- `script.bienvenida_inquilino`: si `input_text.inquilino_nombre` es el nombre de la reserva
+  ("Airbnb <código>", porque el iCal de Airbnb no trae el nombre del huésped), saluda sin nombre.
