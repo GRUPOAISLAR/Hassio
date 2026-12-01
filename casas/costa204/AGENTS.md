@@ -115,8 +115,8 @@ Solo Costa 204. Lo común (repo, domotica-hub, integración `hpa4911`, reglas) e
     por historial. Para que regule por el baño hay que cambiar su `target_sensor` en el YAML.
   - **Sensores con respaldo (01/12/2026)**, helpers de plantilla creados desde la UI:
     `sensor.temperatura_bano_dormitorios_con_respaldo` (TH01 del baño; si se cae, promedio de los NSPanel
-    de los dormitorios 1 y 2) y `sensor.temperatura_bano_principal_con_respaldo` (Shelly H&T → TH01 de la
-    suite → NSPanel de la habitación principal). Pendiente (a mano, YAML): poner esos sensores como
+    de los dormitorios 1 y 2) y `sensor.temperatura_bano_principal_con_respaldo` (Shelly H&T → NSPanel de la
+    habitación principal; el TH01 de la suite se eliminó). Pendiente (a mano, YAML): poner esos sensores como
     `target_sensor` de `climate.termostato_bano_dormitorio_1_y_2` y `climate.termostato_bano_principal`,
     y recargar los termostatos genéricos (o reiniciar).
 - **NSPanel (firmware de fábrica)**: solo maneja equipos de la cuenta eWeLink (Sonoff) y su
@@ -280,8 +280,9 @@ Los archivos de configuración de esta casa que se versionen van en `casas/costa
 - Routers: NSPanel Pro de la cocina (bueno), SONOFF 01MINIZB en un cargador USB de la mesa de luz de la
   suite (desde el 11/11; en HA figura en hall planta baja por error), ZB-SW01 del lavadero (enlace débil) y
   ZB-SW01 del pasillo de dormitorios (**casi aislado**, LQI 24).
-- Caídos: el TH01 de la suite desde el **09/02/2026** (perdió el vínculo con la pila al ~88 %; re-emparejarlo
-  cerca del 01MINIZB). MS01 del acceso peatonal y de la galería con la pila agotada (2025); MS01 del
+- TH01 de la suite: caído desde el 09/02/2026 y roto; **eliminado de ZHA el 01/12/2026** (ya no está en el
+  vigilante ni en el sensor con respaldo). Otros caídos (sin re-emparejar todavía):
+  MS01 del acceso peatonal y de la galería con la pila agotada (2025); MS01 del
   semicubierto lateral desde el 28/02/2026; botón WB01 y un DS01 sin nombre, de 2024-2025.
 - Recomendado: un router enchufado bueno en el hall de dormitorios (S60ZBTPF / S26R2ZB, o ZBMINI-R2 con
   neutro), alargue USB para el coordinador y, más adelante, actualizar el firmware a EmberZNet 7.4.x
@@ -289,3 +290,12 @@ Los archivos de configuración de esta casa que se versionen van en `casas/costa
 - `automation.vigilante_sensores_zigbee`: Telegram si un sensor de temperatura de los baños, el H&T de la
   suite, el SNZB-02D del estar o el sensor de luz quedan caídos más de 3 h, si un ZB-SW01 se cae más de
   30 min, si una batería Zigbee baja de 15 %, y resumen a las 9:01.
+
+## Reparaciones de HA (01/12/2026)
+
+- Telegram: `target` → `chat_id` en 12 automatizaciones (las 3 con reparación y 9 más). Falta
+  `automation.tg_cmd_consumo` y la reparación `migrate_chat_ids_in_target_call_service_send_message`,
+  que viene de una llamada externa (probablemente un flujo de Node-RED): cambiar `target` por `chat_id` ahí.
+- `media_player.tv_chromecast` y `camera.camara_entrada`: el área pasó de la entidad al dispositivo.
+- Pendiente a mano, con un reinicio: borrar el bloque `http:` de `configuration.yaml` (ya migrado a la UI),
+  pasar el perfil TLS a "Intermediate v6" y desinstalar del Marketplace `openrgb-ha` (archivado, sin uso).
