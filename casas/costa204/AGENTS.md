@@ -227,3 +227,13 @@ Los archivos de configuración de esta casa que se versionen van en `casas/costa
   el equipo de HA y el Nest Wifi estén en tomas respaldados por las baterías.
 - `automation.corte_de_energia_guardar_y_apagar_estados` ahora apaga los 9 termostatos (antes 3).
   Cargados a mano los cortes previos: 25/11 02:10–03:55 y 28/11 16:07–18:35 (253 min en total).
+
+## Alarma y modo Presente (01/12/2026)
+
+- Alarmo (`alarm_control_panel.alarmo`) quedó armada en ausente desde el 28/11 (al volver HA después
+  del corte) y el 30/11 la automatización de ventiladores apagó el de la habitación principal con la
+  casa en Presente.
+- `automation.ventiladores_apagar_con_la_casa_en_modo_ausente`: con la casa en Presente o Inquilino
+  nunca apaga, aunque la alarma esté armada.
+- `automation.alarma_desactivar_al_pasar_a_presente`: al pasar a Presente (o si HA arranca en
+  Presente) desarma Alarmo y avisa por Telegram.
