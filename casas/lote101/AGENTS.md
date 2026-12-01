@@ -106,3 +106,10 @@ Los archivos de configuración de esta casa que se versionen van en `casas/lote1
   `script.riego_frente_corto` (solo frente, `input_number.riego_frente_extra_minutos` = 6 min).
   Respeta "saltar riego hoy", bloqueo y previsión de lluvia, corte de luz y riego en curso.
 - El riego semanal (`schedule.riego_semanal` → `script.riego_frente_y_fondo_periodico`) sigue igual.
+
+## Vigilante de equipos desconectados (01/12/2026)
+
+- `automation.vigilante_equipos_de_pileta_riego_y_agua_desconectados`: Telegram si filtro, válvulas de
+  riego y llenado, bomba sumergible, bomba de calor, bypass del colector, sensores de temperatura de la
+  placa, cargador del auto, sensor Edesur o la cerradura Yale quedan sin conexión más de 10 min; aviso
+  al volver, resumen a las 9:00 y aviso si la batería de la Yale baja del 15 %.

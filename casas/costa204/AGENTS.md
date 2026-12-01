@@ -251,3 +251,13 @@ Los archivos de configuración de esta casa que se versionen van en `casas/costa
 - 01/12: se reactivaron filtrado, colector solar y llenado automático para la llegada de inquilinos.
   La electroválvula de llenado (`switch.sonoff_1001d8d053_1`, tablero de riego y llenado) estaba sin
   conexión desde el 29/11 y el flotante Tuya (`switch.nivel_skimmer_switch_1`) desde el corte del 28/11.
+
+## Vigilante de equipos desconectados (01/12/2026)
+
+- `automation.vigilante_equipos_de_pileta_riego_y_agua_desconectados`: Telegram si filtro, ionizador,
+  bomba sumergible, válvula de llenado, flotante Tuya, circuitos de riego, sensor de temperatura de la
+  pileta, sensor de luz o termotanques quedan sin conexión más de 10 min; aviso al volver y resumen a
+  las 9:00 de los que siguen caídos. Lote 101 tiene su equivalente (más batería de la Yale < 15 %).
+- Ojo: "Riego" (`switch.sonoff_100187166b_*`) y "Tablero Riego Llenado Pileta"
+  (`switch.sonoff_1001d8d053_*`) son equipos distintos. El 01/12 el riego andaba y el que estaba
+  caído era solo el de llenado (desde el 29/11).
