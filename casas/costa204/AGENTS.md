@@ -103,11 +103,16 @@ Solo Costa 204. Lo común (repo, domotica-hub, integración `hpa4911`, reglas) e
   11/11/2026) baño principal (`automation.extractor_bano_principal_auto_off_15_min`) y baño de
   la galería (`automation.extractor_bano_galeria_auto_off_15_min`). Todos los extractores lo
   tienen. Luz de la parrilla: se apaga sola si la galería quedó 1 h apagada.
-- **Sensor de temperatura del baño principal NO funciona (verificado 11/11/2026)**: es un
-  Shelly H&T gen1 (`sensor.sensor_temperatura_bano_habitacion_principal_temperatura`) que no
-  reporta; HA solo restaura 15,25 °C al reiniciar y a los ~20 min lo marca no disponible.
-  `climate.termostato_bano_principal` (YAML) queda en `idle` con ese valor viejo: el baño no
-  se está climatizando. Hay además un sensor ZHA viejo del mismo nombre, no disponible.
+- **Sensores de temperatura de los baños (revisado 01/12/2026)**:
+  - Baño principal: el Shelly H&T gen1 (`sensor.sensor_temperatura_bano_habitacion_principal_temperatura`)
+    **volvió a reportar** (el 11/11 no andaba): mide cada ~10 min y es el que usa
+    `climate.termostato_bano_principal`. El Sonoff/eWeLink TH01 del mismo baño
+    (`sensor.sensor_temperatura_bano_habitacion_principal_temperature`) está no disponible desde
+    antes del 23/11 (pila o vínculo Zigbee con el hub eWeLink).
+  - Baño de dormitorios 1 y 2: el Sonoff/eWeLink TH01 (`sensor.sensor_temperatura_bano_habitaciones_temperature`)
+    anda (batería 91 %), pero `climate.termostato_bano_dormitorio_1_y_2` (YAML) **no lo usa**: sigue
+    la temperatura del NSPanel del dormitorio 1 (`sensor.sonoff_10017cb765_temperature`), verificado
+    por historial. Para que regule por el baño hay que cambiar su `target_sensor` en el YAML.
 - **NSPanel (firmware de fábrica)**: solo maneja equipos de la cuenta eWeLink (Sonoff) y su
   propia calefacción. El complemento **eWeLink Smart Home** (CoolKit, legado) que subía
   entidades de HA a eWeLink —así aparecían las luces Shelly en el panel— fallaba (archivo de
