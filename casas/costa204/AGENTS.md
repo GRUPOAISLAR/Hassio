@@ -113,6 +113,12 @@ Solo Costa 204. Lo común (repo, domotica-hub, integración `hpa4911`, reglas) e
     anda (batería 91 %), pero `climate.termostato_bano_dormitorio_1_y_2` (YAML) **no lo usa**: sigue
     la temperatura del NSPanel del dormitorio 1 (`sensor.sonoff_10017cb765_temperature`), verificado
     por historial. Para que regule por el baño hay que cambiar su `target_sensor` en el YAML.
+  - **Sensores con respaldo (01/12/2026)**, helpers de plantilla creados desde la UI:
+    `sensor.temperatura_bano_dormitorios_con_respaldo` (TH01 del baño; si se cae, promedio de los NSPanel
+    de los dormitorios 1 y 2) y `sensor.temperatura_bano_principal_con_respaldo` (Shelly H&T → TH01 de la
+    suite → NSPanel de la habitación principal). Pendiente (a mano, YAML): poner esos sensores como
+    `target_sensor` de `climate.termostato_bano_dormitorio_1_y_2` y `climate.termostato_bano_principal`,
+    y recargar los termostatos genéricos (o reiniciar).
 - **NSPanel (firmware de fábrica)**: solo maneja equipos de la cuenta eWeLink (Sonoff) y su
   propia calefacción. El complemento **eWeLink Smart Home** (CoolKit, legado) que subía
   entidades de HA a eWeLink —así aparecían las luces Shelly en el panel— fallaba (archivo de
