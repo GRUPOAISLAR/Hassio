@@ -333,3 +333,6 @@ Los archivos de configuración de esta casa que se versionen van en `casas/costa
   `phase` 1 aunque la cerradura despertó varias veces: sospecha fuerte de que no llegan a la cerradura. Respaldo
   confiable: `pyscript.cerradura_crear_clave_temporal` (clave **offline** de 10 dígitos, no necesita
   sincronizar). Pila de la cerradura: 80 % el 01/12 → 40 % el 02/12.
+- Corrección 02/12/2026 20:02: la clave de Vadym (sn 907, en `phase` 1) **abrió**. Así que `phase` 1 no impide que
+  la clave funcione: las claves en línea de 7 dígitos andan. Roxana entró a las 19:50 (aviso hablado) y a las 20:02
+  se abrió con la clave del huésped: contó como prueba y la bienvenida quedó pendiente.
