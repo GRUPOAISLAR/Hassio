@@ -328,3 +328,8 @@ Los archivos de configuración de esta casa que se versionen van en `casas/costa
   15 min de haber entrado Roxana (`input_datetime.ultima_apertura_inmobiliaria`) cuenta como prueba: avisa por
   parlante y Telegram, marca `input_boolean.bienvenida_prueba_de_clave_hecha` y la bienvenida sigue pendiente.
   Una sola prueba por código generado (se resetea al generar el acceso).
+- 02/12/2026 15:10: llegada de Vadym. Entraron con una **clave dinámica** (app Tuya) y aperturas remotas desde la
+  app; la clave en línea de 7 dígitos del huésped no se usó. Las claves en línea creadas el 01-02/12 siguen en
+  `phase` 1 aunque la cerradura despertó varias veces: sospecha fuerte de que no llegan a la cerradura. Respaldo
+  confiable: `pyscript.cerradura_crear_clave_temporal` (clave **offline** de 10 dígitos, no necesita
+  sincronizar). Pila de la cerradura: 80 % el 01/12 → 40 % el 02/12.
