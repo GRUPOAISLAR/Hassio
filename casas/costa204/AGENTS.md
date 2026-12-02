@@ -336,3 +336,9 @@ Los archivos de configuración de esta casa que se versionen van en `casas/costa
 - Corrección 02/12/2026 20:02: la clave de Vadym (sn 907, en `phase` 1) **abrió**. Así que `phase` 1 no impide que
   la clave funcione: las claves en línea de 7 dígitos andan. Roxana entró a las 19:50 (aviso hablado) y a las 20:02
   se abrió con la clave del huésped: contó como prueba y la bienvenida quedó pendiente.
+- Luces exteriores: `automation.encender_luces_18_hs` (al ponerse el sol, `script.luces_exteriores_encender`:
+  perimetral fondo, perímetro frente, patio interno, estacas) y `automation.apagar_luces_exteriores_puesta_del_sol`
+  (4 h antes del amanecer, ~01:20–01:40 en verano). Luz de la pileta: 20:00 a 02:00.
+- `automation.inquilinos_control_de_luces_termotanques_y_pileta` (02/12/2026): con modo Inquilino, a las 21:00 y
+  08:00 revisa luces exteriores, termotanques y nivel de la pileta; corrige lo que puede y avisa por Telegram solo si
+  algo estaba mal.
