@@ -312,3 +312,6 @@ Los archivos de configuración de esta casa que se versionen van en `casas/costa
   **exactamente 7 dígitos** (probado el 01/12/2026: "la clave tiene que tener exactamente 7 dígitos").
   Por eso el "código de la puerta sugerido" de Airbnb (4 dígitos) no sirve: se usa el que genera
   `script.huesped_generar_acceso` y se manda por el chat de Airbnb.
+- Claves fijas (02/12/2026, el número no se guarda acá): Roxana (inmobiliaria), clave propia de 7 dígitos
+  en las dos puertas hasta el 31/12/2030. Huella n.º 30 de la puerta principal = Estefi (propietaria).
+  `pyscript.cerradura_ultimas_aperturas` devuelve las últimas aperturas con el nombre de cada persona.
