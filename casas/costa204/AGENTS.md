@@ -315,3 +315,12 @@ Los archivos de configuración de esta casa que se versionen van en `casas/costa
 - Claves fijas (02/12/2026, el número no se guarda acá): Roxana (inmobiliaria), clave propia de 7 dígitos
   en las dos puertas hasta el 31/12/2030. Huella n.º 30 de la puerta principal = Estefi (propietaria).
   `pyscript.cerradura_ultimas_aperturas` devuelve las últimas aperturas con el nombre de cada persona.
+- Bienvenida e inmobiliaria (02/12/2026): `/config/pyscript/tuya_lock_claves.py` agrega
+  `pyscript.cerradura_claves_vigentes` (nombre, número `sn` y vigencia de las claves en línea; no devuelve
+  las claves) y `pyscript.cerradura_nombre_de_clave` (de quién es el número que informa
+  `event.puerta_principal_unlock_user_temporary` en `value`). La automatización de bienvenida lo usa: si
+  abre la clave de Roxana/inmobiliaria con la bienvenida pendiente, suena `script.bienvenida_aviso_inmobiliaria`
+  (le explica a Roxana qué van a escuchar los huéspedes) y la bienvenida sigue pendiente para la primera
+  apertura con la clave del huésped. Roxana ya tenía una clave desde el 05/11 (sn 908, "Roxana Inmobiliaria").
+- Ojo: las claves en línea recién creadas figuran en Tuya con `phase` 1 y la de Roxana del 05/11 (que anduvo)
+  con `phase` 2; falta confirmar si 1 = "pendiente de enviar a la cerradura". Probar cada clave nueva.
