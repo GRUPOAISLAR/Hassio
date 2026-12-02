@@ -324,3 +324,7 @@ Los archivos de configuración de esta casa que se versionen van en `casas/costa
   apertura con la clave del huésped. Roxana ya tenía una clave desde el 05/11 (sn 908, "Roxana Inmobiliaria").
 - Ojo: las claves en línea recién creadas figuran en Tuya con `phase` 1 y la de Roxana del 05/11 (que anduvo)
   con `phase` 2; falta confirmar si 1 = "pendiente de enviar a la cerradura". Probar cada clave nueva.
+- Prueba de la clave del huésped (02/12/2026): la primera apertura con la clave del huésped dentro de los
+  15 min de haber entrado Roxana (`input_datetime.ultima_apertura_inmobiliaria`) cuenta como prueba: avisa por
+  parlante y Telegram, marca `input_boolean.bienvenida_prueba_de_clave_hecha` y la bienvenida sigue pendiente.
+  Una sola prueba por código generado (se resetea al generar el acceso).
