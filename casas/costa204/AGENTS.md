@@ -342,3 +342,6 @@ Los archivos de configuración de esta casa que se versionen van en `casas/costa
 - `automation.inquilinos_control_de_luces_termotanques_y_pileta` (02/12/2026): con modo Inquilino, a las 21:00 y
   08:00 revisa luces exteriores, termotanques y nivel de la pileta; corrige lo que puede y avisa por Telegram solo si
   algo estaba mal.
+- Limitador 03/12/2026 07:20: red en 6,7 kW (umbral 5,5 kW) = los dos termotanques recalentando después de las
+  duchas (~4 kW) + bomba sumergible del riego de las 7:00 (~1,8 kW) + ~0,9 kW de cocina. Cortó la bomba a mitad del
+  riego. Se pasó `automation.riego_diario_y_humidad_relativa` de 07:00 a **05:00**.
