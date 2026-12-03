@@ -347,3 +347,13 @@ Los archivos de configuración de esta casa que se versionen van en `casas/costa
   riego. Se pasó `automation.riego_diario_y_humidad_relativa` de 07:00 a **05:00**.
 - `automation.temporal_riego_semillas_germinacion` (riego corto a las 9, 12, 15 y 18) no corre con modo Inquilino
   (03/12/2026). Con inquilinos solo queda el riego de las 05:00.
+
+## Canaleta cerrada, filtrado solo de fondo (03/12/2026, pedido de Matías)
+
+- Matías pidió **no usar el llenado**: el agua que rebalsa mancha la piedra Bali con verdín y no sale ni con ácido.
+  Pasa dos veces por semana; la canaleta (skimmer perimetral) quedó cerrada y el filtro chupa **solo de fondo**.
+- `input_boolean.pileta_canaleta_cerrada_filtra_solo_de_fondo` = on. Con eso: `automation.colector_solar_encendido`
+  no mira el canal, `automation.pileta_proteger_filtro_sin_agua_en_skimmer` no corta el filtro, y el control de
+  inquilinos no avisa por nivel bajo.
+- Apagadas: `automation.pileta_llenado_por_camara_sensor_tuya`, `automation.aviso_skimmer_bajo` y
+  `automation.pileta_prueba_de_nivel_diaria_09_00`. Para volver: apagar el booleano y prender esas tres.
