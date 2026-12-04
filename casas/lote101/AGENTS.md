@@ -113,3 +113,17 @@ Los archivos de configuración de esta casa que se versionen van en `casas/lote1
   riego y llenado, bomba sumergible, bomba de calor, bypass del colector, sensores de temperatura de la
   placa, cargador del auto, sensor Edesur o la cerradura Yale quedan sin conexión más de 10 min; aviso
   al volver, resumen a las 9:00 y aviso si la batería de la Yale baja del 15 %.
+
+## Tecla touch de la galería (SONOFF TX Ultimate T5-4C-120), 04/12/2026
+
+- Dispositivo "Tecla touch galería" (`switch.sonoff_100217dedf_1..4`, aro LED `light.sonoff_100217dedf`, acción
+  `sensor.sonoff_100217dedf_action`), pasado al área Galería (antes figuraba en Estar). Escenas en eWeLink; en HA solo
+  la tecla 3 ↔ reflector derecho.
+- Se desconecta muy seguido (más de 10 veces por noche): Wi-Fi débil en la galería. Además registra "touch" cada ~90 s
+  de madrugada sin que nadie toque.
+- El aro LED solo admite encendido/apagado y efectos (Night Light, Party, Leisure, Color, Childhood, Wiper, Fairy,
+  Starburst, DIY 1, DIY 2): no acepta un color arbitrario desde HA. `automation.tecla_galeria_aro_de_luz_indicador`:
+  portón abierto → DIY 2 (ámbar, a configurar en eWeLink), alarma armada → DIY 1 (rojo), noche hasta la 1:00 →
+  Night Light, si no apagado.
+- Opción completa: firmware ESPHome (proyecto TX Ultimate Easy) para toque/doble/largo/deslizar y LED por tecla en HA,
+  local. Hace falta adaptador USB-TTL de 3,3 V y abrir la tecla.
