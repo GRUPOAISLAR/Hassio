@@ -127,3 +127,9 @@ Los archivos de configuración de esta casa que se versionen van en `casas/lote1
   Night Light, si no apagado.
 - Opción completa: firmware ESPHome (proyecto TX Ultimate Easy) para toque/doble/largo/deslizar y LED por tecla en HA,
   local. Hace falta adaptador USB-TTL de 3,3 V y abrir la tecla.
+- Para grabar ESPHome en la TX Ultimate (relevado 04/12/2026): en la placa hay una fila de agujeros 3V3/TX/RX/GND
+  y un pad BOOT (GPIO0) que va a GND al arrancar. Se alimenta desde el adaptador, sin 220 V. No hace falta clip:
+  se inserta una tira de 4 pines macho y se hace presión de costado, o se suelda. Adaptador USB-TTL **solo de
+  3,3 V** que entregue al menos 500 mA (el proyecto lo exige). El paso de 2,54 mm no figura en las fuentes: se
+  deduce de que se usa una tira de pines estándar. Fuentes: README de edwardtfn/TX-Ultimate-Easy, blakadder
+  (sonoff_T5-1C-86), foro de HA (el 120 usa los mismos agujeros).
