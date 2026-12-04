@@ -133,3 +133,7 @@ Los archivos de configuración de esta casa que se versionen van en `casas/lote1
   3,3 V** que entregue al menos 500 mA (el proyecto lo exige). El paso de 2,54 mm no figura en las fuentes: se
   deduce de que se usa una tira de pines estándar. Fuentes: README de edwardtfn/TX-Ultimate-Easy, blakadder
   (sonoff_T5-1C-86), foro de HA (el 120 usa los mismos agujeros).
+- 04/12/2026: pyscript pasó a 3.0.0 (cambios que pueden romper: los servicios fallan con parámetros no declarados;
+  docstrings como YAML tipado; imports). Tras el reinicio (HAOS 18.5) solo falló `fondo_silencio.py`:
+  `@time_trigger("period(0:01)")` ya no se acepta → `period(now, 1min)`. Las herramientas de archivos de pyscript
+  usan `path`, `old_text`, `new_text`, `pattern`, `content` (con otro nombre la llamada falla).
