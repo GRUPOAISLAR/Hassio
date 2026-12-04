@@ -37,6 +37,10 @@ Solo Lote 101. Lo común (repo, domotica-hub, integración `hpa4911`, reglas) es
   un corte (verificado en un corte real el 07/11/2026).
 - **Pileta y riego**: placa con PCF8574 (riego y filtrado), llenado de pileta y tanque, riego
   semanal por días.
+  Cupo diario de filtrado (12/11/2026): `automation.pileta_calentamiento_solar_filtrado` no arranca
+  turnos de 15 min ni sigue filtrando al cortar el solar si la bomba ya anduvo
+  `input_number.pileta_horas_de_filtrado_por_dia` (6 h) en el día (`sensor.filtro_pileta_horas_hoy`,
+  history_stats desde las 0 h, cuenta solar + filtrado). El calentamiento solar no tiene cupo.
 - **Cocina con recetas**: termostatos y timers para queso (Gruyere, Cremón) y yogur.
 - **Cámaras**: Foscam y ONVIF, más visión con LLM (personas y autos).
 - **Otros**: alarma "Alarma Lote 101", portón de garaje, Sonos y Chromecast, Nest, Grocy,
@@ -81,3 +85,55 @@ Solo Lote 101. Lo común (repo, domotica-hub, integración `hpa4911`, reglas) es
 
 Los archivos de configuración de esta casa que se versionen van en `casas/lote101/`
 (nunca `secrets.yaml` ni credenciales).
+
+## Aire de la galería (17/11/2026)
+
+- El kit de la galería (`climate.aire_galeria`) no informa el estado real: HA solo sabe lo que él mismo
+  mandó. Mandarle "apagar" a ese aire **apagado lo prende**: el 15 y 16/11, "A dormir" lo prendió y
+  quedó en frío a 30 °C dos días.
+- Con frío a 30 °C el compresor no arranca y el aire consume ~30 W (solo ventilador): la fase S no
+  sirve para confirmar si se prendió.
+- `script.aire_galeria_apagar_por_consumo` ahora **no manda nada si HA lo tiene apagado**. Si alguien
+  lo prende o apaga con el control remoto, hay que igualar HA con `hpa4911.set_assumed_hvac_mode`
+  (no manda nada al aire).
+
+
+## Riego extra del frente en días de calor (30/11/2026)
+
+- Con varios días de calor el césped del frente (vereda) se seca; el fondo no (queda húmedo).
+- `automation.riego_frente_extra_en_dias_de_calor`: a las 13:30 y 19:00, si la máxima pronosticada de
+  hoy (`weather.forecast_casa`) llega a `input_number.riego_frente_extra_umbral_calor` (29 °C), corre
+  `script.riego_frente_corto` (solo frente, `input_number.riego_frente_extra_minutos` = 6 min).
+  Respeta "saltar riego hoy", bloqueo y previsión de lluvia, corte de luz y riego en curso.
+- El riego semanal (`schedule.riego_semanal` → `script.riego_frente_y_fondo_periodico`) sigue igual.
+
+## Vigilante de equipos desconectados (01/12/2026)
+
+- `automation.vigilante_equipos_de_pileta_riego_y_agua_desconectados`: Telegram si filtro, válvulas de
+  riego y llenado, bomba sumergible, bomba de calor, bypass del colector, sensores de temperatura de la
+  placa, cargador del auto, sensor Edesur o la cerradura Yale quedan sin conexión más de 10 min; aviso
+  al volver, resumen a las 9:00 y aviso si la batería de la Yale baja del 15 %.
+
+## Tecla touch de la galería (SONOFF TX Ultimate T5-4C-120), 04/12/2026
+
+- Dispositivo "Tecla touch galería" (`switch.sonoff_100217dedf_1..4`, aro LED `light.sonoff_100217dedf`, acción
+  `sensor.sonoff_100217dedf_action`), pasado al área Galería (antes figuraba en Estar). Escenas en eWeLink; en HA solo
+  la tecla 3 ↔ reflector derecho.
+- Se desconecta muy seguido (más de 10 veces por noche): Wi-Fi débil en la galería. Además registra "touch" cada ~90 s
+  de madrugada sin que nadie toque.
+- El aro LED solo admite encendido/apagado y efectos (Night Light, Party, Leisure, Color, Childhood, Wiper, Fairy,
+  Starburst, DIY 1, DIY 2): no acepta un color arbitrario desde HA. `automation.tecla_galeria_aro_de_luz_indicador`:
+  portón abierto → DIY 2 (ámbar, a configurar en eWeLink), alarma armada → DIY 1 (rojo), noche hasta la 1:00 →
+  Night Light, si no apagado.
+- Opción completa: firmware ESPHome (proyecto TX Ultimate Easy) para toque/doble/largo/deslizar y LED por tecla en HA,
+  local. Hace falta adaptador USB-TTL de 3,3 V y abrir la tecla.
+- Para grabar ESPHome en la TX Ultimate (relevado 04/12/2026): en la placa hay una fila de agujeros 3V3/TX/RX/GND
+  y un pad BOOT (GPIO0) que va a GND al arrancar. Se alimenta desde el adaptador, sin 220 V. No hace falta clip:
+  se inserta una tira de 4 pines macho y se hace presión de costado, o se suelda. Adaptador USB-TTL **solo de
+  3,3 V** que entregue al menos 500 mA (el proyecto lo exige). El paso de 2,54 mm no figura en las fuentes: se
+  deduce de que se usa una tira de pines estándar. Fuentes: README de edwardtfn/TX-Ultimate-Easy, blakadder
+  (sonoff_T5-1C-86), foro de HA (el 120 usa los mismos agujeros).
+- 04/12/2026: pyscript pasó a 3.0.0 (cambios que pueden romper: los servicios fallan con parámetros no declarados;
+  docstrings como YAML tipado; imports). Tras el reinicio (HAOS 18.5) solo falló `fondo_silencio.py`:
+  `@time_trigger("period(0:01)")` ya no se acepta → `period(now, 1min)`. Las herramientas de archivos de pyscript
+  usan `path`, `old_text`, `new_text`, `pattern`, `content` (con otro nombre la llamada falla).
