@@ -357,3 +357,13 @@ Los archivos de configuración de esta casa que se versionen van en `casas/costa
   inquilinos no avisa por nivel bajo.
 - Apagadas: `automation.pileta_llenado_por_camara_sensor_tuya`, `automation.aviso_skimmer_bajo` y
   `automation.pileta_prueba_de_nivel_diaria_09_00`. Para volver: apagar el booleano y prender esas tres.
+
+## Termotanque del lavadero sin calentar (06/12/2026)
+
+- Del 30/11 13:09 al 06/12 el enchufe Tuya (`switch.termotanque_lavadero1_socket_1`) estuvo prendido pero el
+  consumo fue 0 W (`sensor.termotanque_lavadero1_power`; 0,08 kWh en diciembre). Los inquilinos se quedaron sin
+  agua caliente. Sospechas: contactor que no cierra, termostato de seguridad saltado (botón de rearme) o resistencia.
+- El termotanque de la suite no tiene medición propia: `input_number.kwh_hoy_termotanque_hp` es una **estimación**
+  (tiempo prendido × 1735 W), no prueba que caliente.
+- `automation.termotanque_lavadero_aviso_si_esta_prendido_y_no_calienta`: a las 14:00 y 21:00, si está prendido hace
+  más de 12 h y consumió menos de 0,1 kWh en el día, avisa por Telegram.
