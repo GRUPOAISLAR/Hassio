@@ -249,6 +249,71 @@ Recomendación:
 - Costo para cobrar: ≈ 2–3 kWh por día de sol sobre el filtrado mínimo (dentro de los 40 kWh/día).
 - 4.ª y última entrega: 6/12/2026 (resumen final y propuesta definitiva).
 
+### 4.ª entrega (6/12/2026, datos del 29/11 al 6/12 10:00)
+
+| Día | Sol (FV) | Nubes | T ext. media / mín. | Arranques | Horas filtro | kWh filtro | kWh riego | Pileta, 1.ª lectura |
+|---|---|---|---|---|---|---|---|---|
+| 29/11 | 33,7 kWh | 25 % | 25,3 / 18,9 °C | 0 | 0 | 0 | 2,5 | — |
+| 30/11 | 35,5 kWh | 46 % | 24,4 / 19,7 °C | 0 | 0 | 0 | 2,5 | — |
+| 1/12 | 10,3 kWh | 86 % | 20,5 / 17,7 °C | 6 | 3,5 | 3,2 | 4,5 | 26,5 °C (9:58) |
+| 2/12 | 28,7 kWh | 51 % | 14,8 / 12,0 °C | 13 | 3,1 | 2,9 | 2,0 | 22,1 °C (10:06) |
+| 3/12 | 38,1 kWh | 2 % | 15,3 / 6,3 °C | 11 | 7,5 | 7,1 | 2,1 | 19,4 °C (7:59) |
+| 4/12 | 37,3 kWh | 2 % | 18,4 / 12,9 °C | 3 | 4,8 | 4,6 | 1,2 | 23,4 °C (11:40, ya con sol) |
+| 5/12 | 36,2 kWh | 70 % | 22,8 / 14,3 °C | 4 | 8,3 | 7,8 | 1,2 | 23,4 °C (7:58) |
+
+Hallazgos:
+
+1. **29 y 30/11 la bomba no arrancó ni una vez** (dos días de buen sol, colector a 64–69 °C).
+   El 1/12 9:25 el switch del filtro pasa por "no disponible" y vuelve: lo más probable es que
+   el controlador Tuya del nicho estuviera sin conexión desde el 29/11 (la electroválvula
+   `switch.sonoff_1001d8d053_1` también figura no disponible desde el 29/11 13:39). A confirmar.
+2. **1/12 8:14: se encendió el llenado automático** y el flotante del skimmer volvió a
+   reportar. Entre el 1/12 y el 3/12 la electroválvula abrió muchas veces (≈ 20 ciclos de 1–10
+   min) y el flotante oscilaba alto/bajo: **ciclado** de bomba + llenado (2/12: 13 arranques;
+   3/12 10:15–10:33: 6 arranques en 18 min). El 3/12 10:48 el llenado se volvió a apagar y desde
+   el 4/12 1:14 el flotante está otra vez **no disponible**: la bomba anda sin protección.
+3. Con el flotante no disponible y el llenado apagado (4 y 5/12), la bomba anduvo largo y
+   estable (11:34–16:30 el 4/12; 7:52–15:39 el 5/12) y el apagado a 2,5 °C cortó a la tarde sin
+   ganancia perdida.
+4. **Ganancia:** del 3/12 7:59 (19,4 °C, tras una noche de 6 °C) al 5/12 7:58 (23,4 °C): **+4,0 °C
+   en dos días de sol pleno, ≈ +2 °C/día**, con ≈ 11,7 kWh (≈ 5,9 kWh/día). Es el mejor resultado
+   de las 4 semanas: con el agua fría el colector rinde más. El 1→2/12 (día nublado y noche
+   fría) la pileta perdió ≈ 4 °C.
+5. El filtro arrancó a las 9:45 (1/12) y a las 9:00 (2/12): el horario `schedule.filtradodiario`
+   volvió a tener un tramo temprano. A verificar quién lo cambia.
+
+## Resumen final del seguimiento (11/11 → 6/12/2026)
+
+| | Valor |
+|---|---|
+| Ganancia con sol pleno | **+1,0 a +2,0 °C por día** (más cuanto más fría está el agua) |
+| Pérdida en un día nublado / noche fría | −0,5 a −4 °C |
+| Bomba en un día de sol | 6–8 h, ≈ 6–7,6 kWh |
+| Costo por día de sol (total) | ≈ $ 750–960 a tarifa (125,75 $/kWh); ≈ $ 2.250–2.850 real (≈ 375 $/kWh) |
+| Costo extra sobre el filtrado mínimo de 4 h | ≈ 2–3,5 kWh: ≈ $ 275–440 a tarifa; ≈ $ 825–1.300 real |
+| Costo por °C ganado | ≈ 3–4,6 kWh: ≈ $ 370–580 a tarifa; ≈ $ 1.100–1.730 real |
+| Riego | 1,2–2,5 kWh/día (≈ $ 150–315 a tarifa; $ 450–950 real) |
+
+**Diferenciales recomendados: mantener 7 °C para encender y 2,5 °C para apagar.** En las 4
+semanas, el apagado cortó a la tarde cuando el colector ya no aportaba y no hubo ciclado propio
+del colector. Todo el ciclado que se vio vino del flotante del skimmer y del llenado.
+
+**Para cobrar a los huéspedes:** climatizar la pileta en un día de sol suma ≈ 2–3,5 kWh al
+filtrado normal; entra holgado en los 40 kWh/día incluidos. No hace falta un cargo aparte.
+
+**Pendientes (en orden):**
+1. **Flotante del skimmer** (`switch.nivel_skimmer_switch_1`): no disponible desde el 4/12 y
+   antes intermitente. Revisar pila/señal o reemplazar. Sin él, la bomba no tiene protección
+   por falta de agua y "Colector Solar Encendido" no puede arrancar.
+2. **Llenado automático:** apagado desde el 3/12. Cuando el flotante ande bien, encenderlo; si
+   vuelve a ciclar (válvula abre/cierra cada pocos minutos), agregar histéresis: que el llenado
+   siga 5–10 min después de que el flotante marque alto.
+3. **Conexión del controlador del nicho (Tuya)**: 29–30/11 sin filtrar; agregar un aviso por
+   Telegram si el filtro no anduvo ninguna hora en el día en temporada.
+4. **Sonda de temperatura en el agua** (skimmer o succión): el sensor del nicho sobrestima de
+   día y no mide con la bomba parada.
+5. Prueba del balde y reparación del parche del colector (siguen pendientes).
+
 ## Pendiente: prueba de pérdida de la pileta (balde)
 
 Para hacer en otra visita. Antes de empezar, **pausar el llenado automático** (automatización
