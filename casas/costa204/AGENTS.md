@@ -344,9 +344,9 @@ Los archivos de configuración de esta casa que se versionen van en `casas/costa
   algo estaba mal.
 - Limitador 03/12/2026 07:20: red en 6,7 kW (umbral 5,5 kW) = los dos termotanques recalentando después de las
   duchas (~4 kW) + bomba sumergible del riego de las 7:00 (~1,8 kW) + ~0,9 kW de cocina. Cortó la bomba a mitad del
-  riego. Se pasó `automation.riego_diario_y_humidad_relativa` de 07:00 a **05:00**.
+  riego. `automation.riego_diario_y_humidad_relativa`: a las **05:00 con modo Inquilino** y a las **07:00 sin inquilinos** (09/12).
 - `automation.temporal_riego_semillas_germinacion` (riego corto a las 9, 12, 15 y 18) no corre con modo Inquilino
-  (03/12/2026). Con inquilinos solo queda el riego de las 05:00.
+  (03/12/2026). Con inquilinos solo queda el riego de las 05:00; sin inquilinos vuelven solos los riegos de día y el de las 07:00.
 
 ## Canaleta cerrada, filtrado solo de fondo (03/12/2026, pedido de Matías)
 
