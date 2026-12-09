@@ -158,6 +158,8 @@ Los archivos de configuración de esta casa que se versionen van en `casas/lote1
   `cmnd/tasmota_026BD0/Backlog SetOption56 1; SetOption57 1; Ethernet 0` (tópico por defecto de Tasmota), con todo
   apagado. Reinició ("Software reset CPU") y volvió con contadores Wi-Fi 1 / MQTT 1, relés en el mismo estado. Si el
   contador MQTT vuelve a subir rápido, el siguiente paso es actualizar Tasmota.
+  Chequeo 20:46: **1 hora sin ningún corte** (MQTT 1, Wi-Fi 1). Antes cortaba cada 4–5 min: la causa era el Ethernet
+  habilitado sin cable.
 - Cámara del nivel de la pileta = **Foscam FI9800P V2** (MAC 00626E6F2903). En HA es la entrada ONVIF "Pileta - Onvif"
   (`camera.pileta_prof0_name`, puerto ONVIF 888). Ojo: `camera.pileta` **no es esta cámara**, pertenece a la entrada
   Foscam "Caja_Fuerte" (en `setup_retry`). Desde el 09/12 el reporte diario de nivel usa `camera.pileta_prof0_name` y
