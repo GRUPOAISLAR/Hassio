@@ -154,6 +154,10 @@ Los archivos de configuración de esta casa que se versionen van en `casas/lote1
   cambia de nodo Deco. Pasos: `Status 5` en la consola; si no hay cable, `Ethernet 0`; si hay cable, `Wifi 0`;
   reservar IP en el Deco; `SetOption56 1` y `SetOption57 1` si queda en Wi-Fi; actualizar Tasmota. Las conexiones de
   127.0.0.1 cada 30 s son el chequeo de salud del add-on (normal).
+- 09/12/2026 19:44: la placa **no tiene cable de red**. Se le mandó por MQTT
+  `cmnd/tasmota_026BD0/Backlog SetOption56 1; SetOption57 1; Ethernet 0` (tópico por defecto de Tasmota), con todo
+  apagado. Reinició ("Software reset CPU") y volvió con contadores Wi-Fi 1 / MQTT 1, relés en el mismo estado. Si el
+  contador MQTT vuelve a subir rápido, el siguiente paso es actualizar Tasmota.
 - Cámara del nivel de la pileta = **Foscam FI9800P V2** (MAC 00626E6F2903). En HA es la entrada ONVIF "Pileta - Onvif"
   (`camera.pileta_prof0_name`, puerto ONVIF 888). Ojo: `camera.pileta` **no es esta cámara**, pertenece a la entrada
   Foscam "Caja_Fuerte" (en `setup_retry`). Desde el 09/12 el reporte diario de nivel usa `camera.pileta_prof0_name` y
