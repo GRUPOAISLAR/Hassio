@@ -137,3 +137,9 @@ Los archivos de configuración de esta casa que se versionen van en `casas/lote1
   docstrings como YAML tipado; imports). Tras el reinicio (HAOS 18.5) solo falló `fondo_silencio.py`:
   `@time_trigger("period(0:01)")` ya no se acepta → `period(now, 1min)`. Las herramientas de archivos de pyscript
   usan `path`, `old_text`, `new_text`, `pattern`, `content` (con otro nombre la llamada falla).
+- Riego del frente (09/12/2026): el frente se secaba con riego programado solo lunes y jueves (el lunes 7 se
+  suspendió por 15,8 mm de lluvia; último riego completo 03/12). `automation.riego_frente_extra_en_dias_de_calor`
+  ahora también riega el frente a las 7:30 los días sin riego programado (`input_boolean.riego_<día>` en off), y el
+  umbral de calor bajó a 27 °C. La mancha seca está a la derecha, cerca del cordón: revisar ese aspersor.
+- La "Placa Riego y Filtrado Pileta" (ESP32) se reinicia casi cada hora (motivo "Blocked Loop"): puede cortar riegos
+  a mitad. Pendiente revisar firmware/alimentación.
