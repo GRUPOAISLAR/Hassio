@@ -66,7 +66,7 @@ Solo Costa 204. Lo común (repo, domotica-hub, integración `hpa4911`, reglas) e
   28 °C, menos la última `sensor.temperatura_pileta_con_circulacion`) / `input_number.pileta_ganancia_neta_solar_por_dia`
   (2 °C/día), entre 2 y 5 días. Medido 11-12/11/2026 con sol: de día +6 °C, de noche -4 °C sin cubrir. Revisa a las 06:00, al iniciar HA y al cambiar
   `modo_casa`. Los bloqueos "Airbnb (Not available)" **no** cuentan: las estadías propias se cargan en
-  "Uso propio Costa 204" (cargado: 20/12/2026 al 09/01/2027, Nochebuena y Año Nuevo).
+  "Uso propio Costa 204" (cargado: 23/12/2026 al 04/01/2027, Nochebuena y Año Nuevo; confirmado 09/12).
 - **Cupo diario de filtrado (12/11/2026)**: `script.filtro_periodico` (turnos de 30 min del schedule
   `schedule.filtradodiario` y de las 00:00) no arranca si la bomba ya anduvo
   `input_number.pileta_horas_de_filtrado_por_dia` (6 h) en el día, contando el calentamiento solar
