@@ -148,6 +148,12 @@ Los archivos de configuración de esta casa que se versionen van en `casas/lote1
   apagado y la válvula del frente quedó abierta 2 h. `automation.riego_cerrar_valvulas_que_quedaron_abiertas`: cada
   5 min apaga válvulas de riego y bomba sumergible si no hay riego ni llenado en curso, y avisa. Pendiente: actualizar
   Tasmota y revisar si hay dos clientes MQTT con el mismo nombre (log de Mosquitto).
-- Cámara del nivel de la pileta (`camera.pileta`, Foscam; también `camera.pileta_prof0_name` por ONVIF) sin conexión
-  desde al menos el 04/12. El reporte diario de nivel ahora avisa si la cámara no responde. La ESP32-S3
-  (`camera.camara_esp32_s3_camara_frente`) también está caída desde el 30/11.
+- Cámara del nivel de la pileta = **Foscam FI9800P V2** (MAC 00626E6F2903). En HA es la entrada ONVIF "Pileta - Onvif"
+  (`camera.pileta_prof0_name`, puerto ONVIF 888). Ojo: `camera.pileta` **no es esta cámara**, pertenece a la entrada
+  Foscam "Caja_Fuerte" (en `setup_retry`). Desde el 09/12 el reporte diario de nivel usa `camera.pileta_prof0_name` y
+  avisa por Telegram si no responde.
+- 09/12/2026: la cámara andaba en la app Foscam pero no en HA porque **cambió de IP por DHCP** (HA tenía la vieja). Se
+  confirmó que responde en la nueva IP; falta que el dueño haga *Reconfigurar* en la entrada ONVIF con la IP nueva y la
+  contraseña (no se maneja desde acá). Para que no se repita: reservar la IP en el router (Deco). Además la cámara
+  estaba apuntando hacia adentro (estante), no a la pileta: reorientarla hacia los jets de retorno.
+- La ESP32-S3 (`camera.camara_esp32_s3_camara_frente`) está caída desde el 30/11.
