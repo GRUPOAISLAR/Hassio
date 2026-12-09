@@ -143,3 +143,11 @@ Los archivos de configuración de esta casa que se versionen van en `casas/lote1
   umbral de calor bajó a 27 °C. La mancha seca está a la derecha, cerca del cordón: revisar ese aspersor.
 - La "Placa Riego y Filtrado Pileta" (ESP32) se reinicia casi cada hora (motivo "Blocked Loop"): puede cortar riegos
   a mitad. Pendiente revisar firmware/alimentación.
+- Placa del riego y la pileta = **Tasmota 10.0.0.3 en una KC868-A8 (ESP32)**, por MQTT. Se desconecta de MQTT cada
+  ~5 min (`sensor.placa_riego_y_filtrado_pileta_mqtt_connect_count` sube; Wi-Fi estable). El 09/12 perdió la orden de
+  apagado y la válvula del frente quedó abierta 2 h. `automation.riego_cerrar_valvulas_que_quedaron_abiertas`: cada
+  5 min apaga válvulas de riego y bomba sumergible si no hay riego ni llenado en curso, y avisa. Pendiente: actualizar
+  Tasmota y revisar si hay dos clientes MQTT con el mismo nombre (log de Mosquitto).
+- Cámara del nivel de la pileta (`camera.pileta`, Foscam; también `camera.pileta_prof0_name` por ONVIF) sin conexión
+  desde al menos el 04/12. El reporte diario de nivel ahora avisa si la cámara no responde. La ESP32-S3
+  (`camera.camara_esp32_s3_camara_frente`) también está caída desde el 30/11.
