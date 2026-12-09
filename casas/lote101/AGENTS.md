@@ -146,8 +146,14 @@ Los archivos de configuración de esta casa que se versionen van en `casas/lote1
 - Placa del riego y la pileta = **Tasmota 10.0.0.3 en una KC868-A8 (ESP32)**, por MQTT. Se desconecta de MQTT cada
   ~5 min (`sensor.placa_riego_y_filtrado_pileta_mqtt_connect_count` sube; Wi-Fi estable). El 09/12 perdió la orden de
   apagado y la válvula del frente quedó abierta 2 h. `automation.riego_cerrar_valvulas_que_quedaron_abiertas`: cada
-  5 min apaga válvulas de riego y bomba sumergible si no hay riego ni llenado en curso, y avisa. Pendiente: actualizar
-  Tasmota y revisar si hay dos clientes MQTT con el mismo nombre (log de Mosquitto).
+  5 min apaga válvulas de riego y bomba sumergible si no hay riego ni llenado en curso, y avisa.
+- Log de Mosquitto del 09/12 (17:40–19:40): **no hay dos equipos con el mismo client ID**. El cliente `DVES_026BD0` es
+  la placa sola (puertos de origen consecutivos), pero aparece desde **tres IP distintas** (.166, .104, .181) y corta
+  ella misma la conexión cada 4–5 min ("closed by client"), a veces "exceeded timeout". Último reinicio con motivo
+  *Blocked Loop*. Hipótesis: la KC868-A8 tiene Ethernet además de Wi-Fi y Tasmota alterna entre interfaces y/o se
+  cambia de nodo Deco. Pasos: `Status 5` en la consola; si no hay cable, `Ethernet 0`; si hay cable, `Wifi 0`;
+  reservar IP en el Deco; `SetOption56 1` y `SetOption57 1` si queda en Wi-Fi; actualizar Tasmota. Las conexiones de
+  127.0.0.1 cada 30 s son el chequeo de salud del add-on (normal).
 - Cámara del nivel de la pileta = **Foscam FI9800P V2** (MAC 00626E6F2903). En HA es la entrada ONVIF "Pileta - Onvif"
   (`camera.pileta_prof0_name`, puerto ONVIF 888). Ojo: `camera.pileta` **no es esta cámara**, pertenece a la entrada
   Foscam "Caja_Fuerte" (en `setup_retry`). Desde el 09/12 el reporte diario de nivel usa `camera.pileta_prof0_name` y
