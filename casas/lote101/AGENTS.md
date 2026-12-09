@@ -167,3 +167,14 @@ Los archivos de configuración de esta casa que se versionen van en `casas/lote1
   contraseña (no se maneja desde acá). Para que no se repita: reservar la IP en el router (Deco). Además la cámara
   estaba apuntando hacia adentro (estante), no a la pileta: reorientarla hacia los jets de retorno.
 - La ESP32-S3 (`camera.camara_esp32_s3_camara_frente`) está caída desde el 30/11.
+
+## Música para Victoria y Clementina (09/12/2026)
+
+- El panel de la app (add-on) **Music Assistant** solo lo ven administradores: Home Assistant no deja abrir paneles
+  de add-ons a usuarios comunes, y las chicas no deben ser admin.
+- En su lugar, sus tableros personales (`casa-victoria`, `casa-clementina`) tienen una sección "Música (Music
+  Assistant)" con tarjetas de reproductor de los parlantes de MA: Parlante Chicas (`media_player.parlante_chicas_2`),
+  TV SUM, Cocina (`sum_3`), Galería (`media_player.chicas`) y Estar. Desde cada tarjeta se busca música con el ícono de
+  explorar, y también desde el panel **Medios** de la barra lateral (que sí ven los usuarios comunes).
+- La persona Clemen no tiene usuario vinculado en HA: si no tiene cuenta, la tiene que crear el dueño en Configuración
+  → Personas (no se gestiona por MCP).
