@@ -180,3 +180,14 @@ Los archivos de configuración de esta casa que se versionen van en `casas/lote1
   explorar, y también desde el panel **Medios** de la barra lateral (que sí ven los usuarios comunes).
 - La persona Clemen no tiene usuario vinculado en HA: si no tiene cuenta, la tiene que crear el dueño en Configuración
   → Personas (no se gestiona por MCP).
+
+## Panel de energía (10/12/2026)
+
+- El panel de Energía (Configuración → Paneles → Energía) tiene **64 equipos** en *Consumo
+  individual*: todos los Shelly, Fibaro y los dos canales de cada Sonoff DUALR3 (`energy_1/2`).
+- Se sumaron dos estimados con integración de Riemann (helper *Integración*, método izquierda,
+  kWh, intervalo máx. 5 min): `sensor.filtro_pileta_energia` (desde `sensor.filtro_pileta_power`,
+  que es una potencia estimada por plantilla) y `sensor.ventilador_suite_energia`.
+- No se agregan a propósito: los `powermeter_*` y `energia_*` totales (son la red, ya están como
+  fuente), los `*_electric_kwh` duplicados de los Fibaro y medidores que siempre dan 0 W.
+- Fuentes: red Edesur (consumo y devolución) y solar SMA STP6.0.

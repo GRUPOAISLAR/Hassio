@@ -367,3 +367,20 @@ Los archivos de configuración de esta casa que se versionen van en `casas/costa
   (tiempo prendido × 1735 W), no prueba que caliente.
 - `automation.termotanque_lavadero_aviso_si_esta_prendido_y_no_calienta`: a las 14:00 y 21:00, si está prendido hace
   más de 12 h y consumió menos de 0,1 kWh en el día, avisa por Telegram.
+
+## Panel de energía (10/12/2026)
+
+- Hasta el 10/12 el panel solo tenía el AC Estar. Ahora tiene **22 equipos** en *Consumo
+  individual*.
+- Los Sonoff DUALR3 de Costa (SonoffLAN) informan potencia pero **no energía acumulada**, así
+  que a cada canal relevante se le creó un helper *Integración* (Riemann, método izquierda, kWh,
+  intervalo máx. 5 min), con nombre "<Canal> N Energía": calefacción comedor/estar, habitación
+  galería y cocina; reflectores exterior; patio y perímetro; semicubierto lateral; lavadero y
+  perímetro; luz galería y habitación de servicio; tablero riego/llenado pileta. Empiezan en
+  cero el 10/12.
+- Además: termotanque lavadero (Tuya, total), filtro pileta, bomba riego, extractor toilette
+  (Shelly 1PM) y luz centro habitación principal (Shelly Dimmer 2).
+- No agregados: `acumlado_*`, los `termotanque_lavadero1_*` duplicados y los diarios/mensuales.
+- Para revisar: la fuente de red usa `sensor.energia_total_generada_sma` como **devolución a la
+  red**, pero es la generación solar total; el panel subestima el consumo de red. Falta un
+  medidor real de inyección (o dejar la devolución vacía).
