@@ -381,6 +381,7 @@ Los archivos de configuración de esta casa que se versionen van en `casas/costa
 - Además: termotanque lavadero (Tuya, total), filtro pileta, bomba riego, extractor toilette
   (Shelly 1PM) y luz centro habitación principal (Shelly Dimmer 2).
 - No agregados: `acumlado_*`, los `termotanque_lavadero1_*` duplicados y los diarios/mensuales.
-- Para revisar: la fuente de red usa `sensor.energia_total_generada_sma` como **devolución a la
-  red**, pero es la generación solar total; el panel subestima el consumo de red. Falta un
-  medidor real de inyección (o dejar la devolución vacía).
+- Red (corregido el 10/12): consumo `sensor.energia_total_consumida_powermeter` (kWh) y
+  devolución `sensor.energia_exportada_total_red` (Wh, del mismo medidor). Antes la devolución
+  era `sensor.energia_total_generada_sma` (generación solar total), lo que hacía que el panel
+  mostrara menos consumo de red del real. Solar: `sensor.sn_3017553941_pv_gen_meter`.
