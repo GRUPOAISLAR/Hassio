@@ -37,6 +37,10 @@ Solo Lote 101. Lo común (repo, domotica-hub, integración `hpa4911`, reglas) es
   un corte (verificado en un corte real el 07/11/2026).
 - **Pileta y riego**: placa con PCF8574 (riego y filtrado), llenado de pileta y tanque, riego
   semanal por días.
+  Cupo diario de filtrado (12/11/2026): `automation.pileta_calentamiento_solar_filtrado` no arranca
+  turnos de 15 min ni sigue filtrando al cortar el solar si la bomba ya anduvo
+  `input_number.pileta_horas_de_filtrado_por_dia` (6 h) en el día (`sensor.filtro_pileta_horas_hoy`,
+  history_stats desde las 0 h, cuenta solar + filtrado). El calentamiento solar no tiene cupo.
 - **Cocina con recetas**: termostatos y timers para queso (Gruyere, Cremón) y yogur.
 - **Cámaras**: Foscam y ONVIF, más visión con LLM (personas y autos).
 - **Otros**: alarma "Alarma Lote 101", portón de garaje, Sonos y Chromecast, Nest, Grocy,
@@ -60,6 +64,10 @@ Solo Lote 101. Lo común (repo, domotica-hub, integración `hpa4911`, reglas) es
   y reponer los parámetros.
 - **Nodo Z-Wave a red en `dead`**: verificar alimentación → ping/heal y re-entrevista → si
   sigue, REPLACE.
+- **Cortina Comedor (nodo 17, Fibaro Roller Shutter) en `dead`**: no tiene tecla de pared, solo
+  se maneja por escenas/HA. El 12/12/2026 se cayó (dead desde el 10/12) y volvió cortando la
+  térmica ~30 s; en el mismo corte revivió el Sunscreen Estar Frente (nodo 24, dead desde el
+  26/10). Ese corte también deja a HA de Lote 101 inaccesible unos 10 min.
 - **Fibaro que no acepta parámetros**: re-entrevista y despertarlo.
 - Parámetros de reporte de temperatura Fibaro (desde 21/10/2026): 60=3, 62=600, 64=3600.
 
@@ -81,3 +89,109 @@ Solo Lote 101. Lo común (repo, domotica-hub, integración `hpa4911`, reglas) es
 
 Los archivos de configuración de esta casa que se versionen van en `casas/lote101/`
 (nunca `secrets.yaml` ni credenciales).
+
+## Aire de la galería (17/11/2026)
+
+- El kit de la galería (`climate.aire_galeria`) no informa el estado real: HA solo sabe lo que él mismo
+  mandó. Mandarle "apagar" a ese aire **apagado lo prende**: el 15 y 16/11, "A dormir" lo prendió y
+  quedó en frío a 30 °C dos días.
+- Con frío a 30 °C el compresor no arranca y el aire consume ~30 W (solo ventilador): la fase S no
+  sirve para confirmar si se prendió.
+- `script.aire_galeria_apagar_por_consumo` ahora **no manda nada si HA lo tiene apagado**. Si alguien
+  lo prende o apaga con el control remoto, hay que igualar HA con `hpa4911.set_assumed_hvac_mode`
+  (no manda nada al aire).
+
+
+## Riego extra del frente en días de calor (30/11/2026)
+
+- Con varios días de calor el césped del frente (vereda) se seca; el fondo no (queda húmedo).
+- `automation.riego_frente_extra_en_dias_de_calor`: a las 13:30 y 19:00, si la máxima pronosticada de
+  hoy (`weather.forecast_casa`) llega a `input_number.riego_frente_extra_umbral_calor` (29 °C), corre
+  `script.riego_frente_corto` (solo frente, `input_number.riego_frente_extra_minutos` = 6 min).
+  Respeta "saltar riego hoy", bloqueo y previsión de lluvia, corte de luz y riego en curso.
+- El riego semanal (`schedule.riego_semanal` → `script.riego_frente_y_fondo_periodico`) sigue igual.
+
+## Vigilante de equipos desconectados (01/12/2026)
+
+- `automation.vigilante_equipos_de_pileta_riego_y_agua_desconectados`: Telegram si filtro, válvulas de
+  riego y llenado, bomba sumergible, bomba de calor, bypass del colector, sensores de temperatura de la
+  placa, cargador del auto, sensor Edesur o la cerradura Yale quedan sin conexión más de 10 min; aviso
+  al volver, resumen a las 9:00 y aviso si la batería de la Yale baja del 15 %.
+
+## Tecla touch de la galería (SONOFF TX Ultimate T5-4C-120), 04/12/2026
+
+- Dispositivo "Tecla touch galería" (`switch.sonoff_100217dedf_1..4`, aro LED `light.sonoff_100217dedf`, acción
+  `sensor.sonoff_100217dedf_action`), pasado al área Galería (antes figuraba en Estar). Escenas en eWeLink; en HA solo
+  la tecla 3 ↔ reflector derecho.
+- Se desconecta muy seguido (más de 10 veces por noche): Wi-Fi débil en la galería. Además registra "touch" cada ~90 s
+  de madrugada sin que nadie toque.
+- El aro LED solo admite encendido/apagado y efectos (Night Light, Party, Leisure, Color, Childhood, Wiper, Fairy,
+  Starburst, DIY 1, DIY 2): no acepta un color arbitrario desde HA. `automation.tecla_galeria_aro_de_luz_indicador`:
+  portón abierto → DIY 2 (ámbar, a configurar en eWeLink), alarma armada → DIY 1 (rojo), noche hasta la 1:00 →
+  Night Light, si no apagado.
+- Opción completa: firmware ESPHome (proyecto TX Ultimate Easy) para toque/doble/largo/deslizar y LED por tecla en HA,
+  local. Hace falta adaptador USB-TTL de 3,3 V y abrir la tecla.
+- Para grabar ESPHome en la TX Ultimate (relevado 04/12/2026): en la placa hay una fila de agujeros 3V3/TX/RX/GND
+  y un pad BOOT (GPIO0) que va a GND al arrancar. Se alimenta desde el adaptador, sin 220 V. No hace falta clip:
+  se inserta una tira de 4 pines macho y se hace presión de costado, o se suelda. Adaptador USB-TTL **solo de
+  3,3 V** que entregue al menos 500 mA (el proyecto lo exige). El paso de 2,54 mm no figura en las fuentes: se
+  deduce de que se usa una tira de pines estándar. Fuentes: README de edwardtfn/TX-Ultimate-Easy, blakadder
+  (sonoff_T5-1C-86), foro de HA (el 120 usa los mismos agujeros).
+- 04/12/2026: pyscript pasó a 3.0.0 (cambios que pueden romper: los servicios fallan con parámetros no declarados;
+  docstrings como YAML tipado; imports). Tras el reinicio (HAOS 18.5) solo falló `fondo_silencio.py`:
+  `@time_trigger("period(0:01)")` ya no se acepta → `period(now, 1min)`. Las herramientas de archivos de pyscript
+  usan `path`, `old_text`, `new_text`, `pattern`, `content` (con otro nombre la llamada falla).
+- Riego del frente (09/12/2026): el frente se secaba con riego programado solo lunes y jueves (el lunes 7 se
+  suspendió por 15,8 mm de lluvia; último riego completo 03/12). `automation.riego_frente_extra_en_dias_de_calor`
+  ahora también riega el frente a las 7:30 los días sin riego programado (`input_boolean.riego_<día>` en off), y el
+  umbral de calor bajó a 27 °C. La mancha seca está a la derecha, cerca del cordón: revisar ese aspersor.
+- La "Placa Riego y Filtrado Pileta" (ESP32) se reinicia casi cada hora (motivo "Blocked Loop"): puede cortar riegos
+  a mitad. Pendiente revisar firmware/alimentación.
+- Placa del riego y la pileta = **Tasmota 10.0.0.3 en una KC868-A8 (ESP32)**, por MQTT. Se desconecta de MQTT cada
+  ~5 min (`sensor.placa_riego_y_filtrado_pileta_mqtt_connect_count` sube; Wi-Fi estable). El 09/12 perdió la orden de
+  apagado y la válvula del frente quedó abierta 2 h. `automation.riego_cerrar_valvulas_que_quedaron_abiertas`: cada
+  5 min apaga válvulas de riego y bomba sumergible si no hay riego ni llenado en curso, y avisa.
+- Log de Mosquitto del 09/12 (17:40–19:40): **no hay dos equipos con el mismo client ID**. El cliente `DVES_026BD0` es
+  la placa sola (puertos de origen consecutivos), pero aparece desde **tres IP distintas** (.166, .104, .181) y corta
+  ella misma la conexión cada 4–5 min ("closed by client"), a veces "exceeded timeout". Último reinicio con motivo
+  *Blocked Loop*. Hipótesis: la KC868-A8 tiene Ethernet además de Wi-Fi y Tasmota alterna entre interfaces y/o se
+  cambia de nodo Deco. Pasos: `Status 5` en la consola; si no hay cable, `Ethernet 0`; si hay cable, `Wifi 0`;
+  reservar IP en el Deco; `SetOption56 1` y `SetOption57 1` si queda en Wi-Fi; actualizar Tasmota. Las conexiones de
+  127.0.0.1 cada 30 s son el chequeo de salud del add-on (normal).
+- 09/12/2026 19:44: la placa **no tiene cable de red**. Se le mandó por MQTT
+  `cmnd/tasmota_026BD0/Backlog SetOption56 1; SetOption57 1; Ethernet 0` (tópico por defecto de Tasmota), con todo
+  apagado. Reinició ("Software reset CPU") y volvió con contadores Wi-Fi 1 / MQTT 1, relés en el mismo estado. Si el
+  contador MQTT vuelve a subir rápido, el siguiente paso es actualizar Tasmota.
+  Chequeo 20:46: **1 hora sin ningún corte** (MQTT 1, Wi-Fi 1). Antes cortaba cada 4–5 min: la causa era el Ethernet
+  habilitado sin cable.
+- Cámara del nivel de la pileta = **Foscam FI9800P V2** (MAC 00626E6F2903). En HA es la entrada ONVIF "Pileta - Onvif"
+  (`camera.pileta_prof0_name`, puerto ONVIF 888). Ojo: `camera.pileta` **no es esta cámara**, pertenece a la entrada
+  Foscam "Caja_Fuerte" (en `setup_retry`). Desde el 09/12 el reporte diario de nivel usa `camera.pileta_prof0_name` y
+  avisa por Telegram si no responde.
+- 09/12/2026: la cámara andaba en la app Foscam pero no en HA porque **cambió de IP por DHCP** (HA tenía la vieja). Se
+  confirmó que responde en la nueva IP; falta que el dueño haga *Reconfigurar* en la entrada ONVIF con la IP nueva y la
+  contraseña (no se maneja desde acá). Para que no se repita: reservar la IP en el router (Deco). Además la cámara
+  estaba apuntando hacia adentro (estante), no a la pileta: reorientarla hacia los jets de retorno.
+- La ESP32-S3 (`camera.camara_esp32_s3_camara_frente`) está caída desde el 30/11.
+
+## Música para Victoria y Clementina (09/12/2026)
+
+- El panel de la app (add-on) **Music Assistant** solo lo ven administradores: Home Assistant no deja abrir paneles
+  de add-ons a usuarios comunes, y las chicas no deben ser admin.
+- En su lugar, sus tableros personales (`casa-victoria`, `casa-clementina`) tienen una sección "Música (Music
+  Assistant)" con tarjetas de reproductor de los parlantes de MA: Parlante Chicas (`media_player.parlante_chicas_2`),
+  TV SUM, Cocina (`sum_3`), Galería (`media_player.chicas`) y Estar. Desde cada tarjeta se busca música con el ícono de
+  explorar, y también desde el panel **Medios** de la barra lateral (que sí ven los usuarios comunes).
+- La persona Clemen no tiene usuario vinculado en HA: si no tiene cuenta, la tiene que crear el dueño en Configuración
+  → Personas (no se gestiona por MCP).
+
+## Panel de energía (10/12/2026)
+
+- El panel de Energía (Configuración → Paneles → Energía) tiene **64 equipos** en *Consumo
+  individual*: todos los Shelly, Fibaro y los dos canales de cada Sonoff DUALR3 (`energy_1/2`).
+- Se sumaron dos estimados con integración de Riemann (helper *Integración*, método izquierda,
+  kWh, intervalo máx. 5 min): `sensor.filtro_pileta_energia` (desde `sensor.filtro_pileta_power`,
+  que es una potencia estimada por plantilla) y `sensor.ventilador_suite_energia`.
+- No se agregan a propósito: los `powermeter_*` y `energia_*` totales (son la red, ya están como
+  fuente), los `*_electric_kwh` duplicados de los Fibaro y medidores que siempre dan 0 W.
+- Fuentes: red Edesur (consumo y devolución) y solar SMA STP6.0.
