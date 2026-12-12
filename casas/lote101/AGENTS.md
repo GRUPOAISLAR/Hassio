@@ -64,6 +64,10 @@ Solo Lote 101. Lo común (repo, domotica-hub, integración `hpa4911`, reglas) es
   y reponer los parámetros.
 - **Nodo Z-Wave a red en `dead`**: verificar alimentación → ping/heal y re-entrevista → si
   sigue, REPLACE.
+- **Cortina Comedor (nodo 17, Fibaro Roller Shutter) en `dead`**: no tiene tecla de pared, solo
+  se maneja por escenas/HA. El 12/12/2026 se cayó (dead desde el 10/12) y volvió cortando la
+  térmica ~30 s; en el mismo corte revivió el Sunscreen Estar Frente (nodo 24, dead desde el
+  26/10). Ese corte también deja a HA de Lote 101 inaccesible unos 10 min.
 - **Fibaro que no acepta parámetros**: re-entrevista y despertarlo.
 - Parámetros de reporte de temperatura Fibaro (desde 21/10/2026): 60=3, 62=600, 64=3600.
 
