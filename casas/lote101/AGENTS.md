@@ -68,6 +68,11 @@ Solo Lote 101. Lo común (repo, domotica-hub, integración `hpa4911`, reglas) es
   se maneja por escenas/HA. El 12/12/2026 se cayó (dead desde el 10/12) y volvió cortando la
   térmica ~30 s; en el mismo corte revivió el Sunscreen Estar Frente (nodo 24, dead desde el
   26/10). Ese corte también deja a HA de Lote 101 inaccesible unos 10 min.
+  Esa térmica también apaga la placa de riego (Tasmota): al volver la luz arrancó sin las sondas
+  DS18B20 (temperatura pileta y colector solar), desaparecieron de HA y Google Home las quitó.
+  Se arregla reiniciando la placa: `mqtt.publish` a `cmnd/tasmota_026BD0/Restart` con `1`.
+- Luces del comedor (12/12/2026): `light.spos_cocina_comedor_light_2` = Spot Comedor (dispositivo
+  ZHA "Spot Comedor", área Comedor); `_light` = Spot Cocina; `light.spot_galeria` pasó a Galería.
 - **Fibaro que no acepta parámetros**: re-entrevista y despertarlo.
 - Parámetros de reporte de temperatura Fibaro (desde 21/10/2026): 60=3, 62=600, 64=3600.
 
