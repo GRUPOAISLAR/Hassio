@@ -200,3 +200,13 @@ Los archivos de configuración de esta casa que se versionen van en `casas/lote1
 - No se agregan a propósito: los `powermeter_*` y `energia_*` totales (son la red, ya están como
   fuente), los `*_electric_kwh` duplicados de los Fibaro y medidores que siempre dan 0 W.
 - Fuentes: red Edesur (consumo y devolución) y solar SMA STP6.0.
+
+## Reflector derecha y salida living (Sonoff DUALR3 10020649de), 14/12/2026
+
+- Canal 1 = Salida living, canal 2 = Reflectores parque derecha. Se usan las luces de switch_as_x
+  (`light.exterior_reflector_derecha_y_deck_salida_living_*`); los `switch.sonoff_10020649de_*`
+  quedan ocultos a propósito.
+- `cover.reflector_derecha` **no se borra**: solo existe cuando el DUALR3 arranca en modo motor y lo
+  usa `automation.reflector_derecha_si_el_dual_r3_vuelve_a_modo_motor_devolverlo_a_interruptor`
+  para devolverlo a interruptor. Se renombró "Modo motor (vigilancia)", oculto y sin exponer a
+  Google/Assist. Los sensores de corriente/tensión/potencia/energía se renombraron por canal.
