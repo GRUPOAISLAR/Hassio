@@ -217,3 +217,13 @@ Los archivos de configuración de esta casa que se versionen van en `casas/lote1
   al apretar Enter o salir del campo. El 16/12 se tocó "Enviar aviso" sin guardar y se leyó el
   mensaje anterior. Desde entonces el script borra `input_text.aviso_mensaje` después de leerlo:
   si el texto no se guardó, no se lee nada (en vez de repetir el viejo).
+
+## "Hablale a la casa" en el tablero principal (16/12/2026)
+
+- Tarjeta en `lote101-nuevo` → Inicio, debajo del saludo: toque = abre Assist escuchando
+  (pipeline preferido), mantener = Assist para escribir.
+- Pipeline preferido: "Google IA" (`conversation.google_ai_conversation_2`, Gemini) con control
+  de la casa. Probado: responde temperatura y estado del aire del Estar. Para usar Claude hay que
+  agregar la integración Anthropic (la clave la carga el dueño en la UI), crear un pipeline con
+  ese agente y marcarlo preferido; la tarjeta no cambia.
+- Assist de cada HA controla solo esa casa: el de Lote 101 no ve Costa 204.
