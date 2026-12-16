@@ -385,3 +385,18 @@ Los archivos de configuración de esta casa que se versionen van en `casas/costa
   devolución `sensor.energia_exportada_total_red` (Wh, del mismo medidor). Antes la devolución
   era `sensor.energia_total_generada_sma` (generación solar total), lo que hacía que el panel
   mostrara menos consumo de red del real. Solar: `sensor.sn_3017553941_pv_gen_meter`.
+
+## Asistente de voz Claude y "Hablale a la casa" (16/12/2026)
+
+- Integración Anthropic con un solo subentry de conversación (`conversation.claude_conversation`)
+  y uno de AI task. Prompt en rioplatense, específico de Costa 204: respuestas cortas, preguntar
+  si hay ambigüedad, y **no abrir ni destrabar puertas, cerraduras, portón ni alarma sin pedido
+  explícito**. API de HA: `assist` (solo ve las entidades expuestas a Assist de esta casa).
+- Pipeline **"Claude"** (preferido desde 16/12): STT y TTS de Home Assistant Cloud en es-AR
+  (voz ElenaNeural). Quedan como alternativas "Google IA" (Gemini) y la pipeline
+  "Guía Costa 204 (huéspedes)", que no se toca.
+- Prueba 16/12: "¿Qué aires hay en la casa y cuáles están prendidos?" → Claude listó los 9
+  termostatos con temperatura actual y objetivo; Gemini respondió bien pero sin detalle.
+- Tablero `costa-204` → Inicio, sección Casa: tarjeta `shortcut` "Hablale a la casa"
+  (toque = Assist escuchando con la pipeline preferida; mantener = Assist para escribir).
+  Cada HA controla solo su casa: desde acá no se maneja Lote 101.
