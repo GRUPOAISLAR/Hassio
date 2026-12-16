@@ -222,8 +222,10 @@ Los archivos de configuración de esta casa que se versionen van en `casas/lote1
 
 - Tarjeta en `lote101-nuevo` → Inicio, debajo del saludo: toque = abre Assist escuchando
   (pipeline preferido), mantener = Assist para escribir.
-- Pipeline preferido: "Google IA" (`conversation.google_ai_conversation_2`, Gemini) con control
-  de la casa. Probado: responde temperatura y estado del aire del Estar. Para usar Claude hay que
-  agregar la integración Anthropic (la clave la carga el dueño en la UI), crear un pipeline con
-  ese agente y marcarlo preferido; la tarjeta no cambia.
+- Pipeline preferido desde el 16/12/2026: **"Claude"** (`conversation.claude_conversation`,
+  integración Anthropic, modelo recomendado, herramientas "Device control" = solo entidades
+  expuestas a Assist). Instrucciones en español rioplatense; no abre puertas, portón ni alarma sin
+  pedido explícito. El pipeline anterior "Google IA" (Gemini) sigue existiendo como alternativa.
+  Se borraron un agente y una tarea de IA de Claude duplicados (quedan `ai_task.claude_ai_task` y
+  `conversation.claude_conversation`).
 - Assist de cada HA controla solo esa casa: el de Lote 101 no ve Costa 204.
