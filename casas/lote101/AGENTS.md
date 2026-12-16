@@ -210,3 +210,10 @@ Los archivos de configuración de esta casa que se versionen van en `casas/lote1
   usa `automation.reflector_derecha_si_el_dual_r3_vuelve_a_modo_motor_devolverlo_a_interruptor`
   para devolverlo a interruptor. Se renombró "Modo motor (vigilancia)", oculto y sin exponer a
   Google/Assist. Los sensores de corriente/tensión/potencia/energía se renombraron por canal.
+
+## Avisos por parlante (`script.avisar_por_parlante`), 16/12/2026
+
+- La tarjeta "Avisar" del tablero escribe en `input_text.aviso_mensaje`; el texto recién se guarda
+  al apretar Enter o salir del campo. El 16/12 se tocó "Enviar aviso" sin guardar y se leyó el
+  mensaje anterior. Desde entonces el script borra `input_text.aviso_mensaje` después de leerlo:
+  si el texto no se guardó, no se lee nada (en vez de repetir el viejo).
