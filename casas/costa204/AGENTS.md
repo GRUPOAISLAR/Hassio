@@ -205,6 +205,8 @@ Registro de reparaciones (colector solar, etc.): [`mantenimiento.md`](mantenimie
 
 **Guía para huéspedes principal (español, inglés e imprimible de 3 páginas)**: https://claude.ai/artifact/PVbwRKaX5EUgoZdDTJV8hx (lienzo de diseño, armado en otra sesión). Complemento con fotos de las teclas: [`guia-huesped.html`](guia-huesped.html), publicada en https://claude.ai/artifact/Lwtm4mZLvVhNVKVYvFRPFy (privada; se comparte desde el menú Compartir). Secciones según la plantilla "Our home manual template" de HomeExchange. Al cambiar teclas o reglas, actualizar el manual, esta página y el prompt de la guía con IA. Horarios, reglas, basura, llaves, pileta y guardia: en `manual-uso.md` ("Reglas, salida y condiciones") y en el prompt de la guía con IA (actualizado 11/11/2026 tarde). Varias sesiones trabajan en paralelo: coordinar por este repo (subir y traer cambios) y no por archivos locales.
 
+**Sábanas y toallas (18/12/2026):** no se proveen. Corregido en la guía Notion, `guia-huesped.html`, `manual-uso.md`, el lienzo principal (ES, EN e imprimible) y el prompt de la guía con IA ("Guía Costa 204"). En Airbnb lo cambian los anfitriones (servicios "Esenciales" / "Ropa de cama").
+
 Borrador del manual para huéspedes: [`manual-uso.md`](manual-uso.md), con fotos en `fotos/`
 (siempre sin metadatos EXIF/GPS, máx. 1600 px). Espejo en Notion: [📖 Manual de uso](https://app.notion.com/p/415825a110c3817a9abdcc4e998142be).
 
