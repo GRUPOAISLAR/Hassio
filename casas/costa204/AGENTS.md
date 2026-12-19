@@ -58,6 +58,10 @@ Solo Costa 204. Lo común (repo, domotica-hub, integración `hpa4911`, reglas) e
   `pyscript/inquilino_password.py`) y manda por Telegram el mensaje listo para pegar en el chat
   de la plataforma. `automation.huesped_airbnb_cerrar_acceso_a_la_app_al_irse` (día de salida
   11:00): contraseña al azar, salvo que ese día entre otra reserva. HomeExchange: pendiente.
+  **Telegram y asteriscos (19/12/2026):** el bot de Telegram interpreta `*` y `_` como formato; un
+  `*` suelto en el texto hace fallar el envío ("Can't parse entities") y el mensaje para el huésped no
+  llega, aunque las claves sí se carguen. No usar esos caracteres en los mensajes del script
+  (se cambió "borrá con *" por "borrá con la tecla asterisco").
 - **Colector solar según calendario (12/11/2026)**: `automation.colector_solar_pausa_mientras_no_hay_nadie`
   (alias "Colector solar - según calendario de uso") prende o pausa `automation.colector_solar_encendido`.
   La casa "se usa" si hay una reserva "Reserved" en `calendar.reservas_airbnb` o cualquier evento en
