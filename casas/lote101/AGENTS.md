@@ -232,12 +232,20 @@ Los archivos de configuración de esta casa que se versionen van en `casas/lote1
 
 ## Luces navideñas (19/12/2026)
 
-- La placa Sonoff de 4 canales "Resistencia máquina Philips" (CK-BL602-4SW, cocina) se reusó:
-  salida 3 = `switch.luz_navidena_cuadro_elementos_antiguos`, salida 4 = `switch.arbol_de_navidad`
-  (antes `switch.sonoff_100223d53f_3` y `_4`). Las salidas 1 y 2 conservan los nombres viejos de riego.
+- La placa Sonoff de 4 canales "Resistencia máquina Philips" (CK-BL602-4SW, uiid 141, cocina; en la app
+  eWeLink se llama "Dispositivo Navideño") se reusó: salida 3 = `switch.arbol_de_navidad`, salida 4 =
+  `switch.luz_navidena_cuadro_elementos_antiguos` (antes `switch.sonoff_100223d53f_3` y `_4`). Las
+  salidas 1 y 2 conservan los nombres viejos de riego.
 - `automation.luces_navidenas_prender_al_anochecer_y_apagar_a_la_1`: prende las dos a la puesta del sol
   y las apaga a la 01:00.
+- La salida 4 era el calefactor de los termostatos de quesería (`climate.queseria_cremon`,
+  `queseria_maquina_queso`, `queseria_yogurt`, `queseria_gruyere`); se deshabilitaron el 19/12 para que
+  no prendan las luces. Si se vuelve a hacer queso, reasignarles otra salida antes de habilitarlos.
 - El panel `dashboard-recetas` y la vista 12 de `lovelace` todavía apuntan a `switch.sonoff_100223d53f_4`
   (tarjetas viejas de la resistencia de cocina).
-- Al 19/12 la placa estaba sin conexión en HA desde el 18/12 11:03 (enchufada pero sin Wi-Fi).
+- **SonoffLAN y placas de 4 canales (uiid 141):** con SonoffLAN 3.8.1 (instalación manual) la placa
+  figuraba online en los diagnósticos pero HA no creaba sus entidades ("Not adding entity, error adding
+  device: 'NoneType' object is not iterable"); lo mismo le pasaba a "Calefacción Planta Alta"
+  (10022cf487) desde al menos el 10/12. El 19/12 se actualizó a 3.13.3 desde el Marketplace (HACS),
+  con backup previo; después del reinicio las dos placas volvieron a tener entidades y responden.
 - Diagrama de cableado de una placa de relés de 4 canales a tomas: `tareas/luces-navidad/`.
