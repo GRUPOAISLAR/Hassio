@@ -241,8 +241,10 @@ Los archivos de configuración de esta casa que se versionen van en `casas/lote1
 - La salida 4 era el calefactor de los termostatos de quesería (`climate.queseria_cremon`,
   `queseria_maquina_queso`, `queseria_yogurt`, `queseria_gruyere`); se deshabilitaron el 19/12 para que
   no prendan las luces. Si se vuelve a hacer queso, reasignarles otra salida antes de habilitarlos.
-- El equipo se renombró en HA a "Dispositivo Navideño" (19/12). Se sacaron de los paneles las filas
-  viejas de la resistencia (`dashboard-recetas`: vistas Gruyere y Cremon; `lovelace`: vista Scheduler).
+- En HA el equipo se llama "Navidad" (nombre corto para que entre en los tiles) y las salidas "Árbol",
+  "Cuadro antiguo", "Libre 1" y "Libre 2". Se borraron los alias de voz viejos (el árbol respondía a
+  "Electroválvula Llenado Pileta") y la etiqueta `riego`. Se sacaron de los paneles las filas viejas de
+  la resistencia (`dashboard-recetas`: vistas Gruyere y Cremon; `lovelace`: vista Scheduler).
 - **SonoffLAN y placas de 4 canales (uiid 141):** con SonoffLAN 3.8.1 (instalación manual) la placa
   figuraba online en los diagnósticos pero HA no creaba sus entidades ("Not adding entity, error adding
   device: 'NoneType' object is not iterable"); lo mismo le pasaba a "Calefacción Planta Alta"
