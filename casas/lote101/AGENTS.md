@@ -229,3 +229,15 @@ Los archivos de configuración de esta casa que se versionen van en `casas/lote1
   Se borraron un agente y una tarea de IA de Claude duplicados (quedan `ai_task.claude_ai_task` y
   `conversation.claude_conversation`).
 - Assist de cada HA controla solo esa casa: el de Lote 101 no ve Costa 204.
+
+## Luces navideñas (19/12/2026)
+
+- La placa Sonoff de 4 canales "Resistencia máquina Philips" (CK-BL602-4SW, cocina) se reusó:
+  salida 3 = `switch.luz_navidena_cuadro_elementos_antiguos`, salida 4 = `switch.arbol_de_navidad`
+  (antes `switch.sonoff_100223d53f_3` y `_4`). Las salidas 1 y 2 conservan los nombres viejos de riego.
+- `automation.luces_navidenas_prender_al_anochecer_y_apagar_a_la_1`: prende las dos a la puesta del sol
+  y las apaga a la 01:00.
+- El panel `dashboard-recetas` y la vista 12 de `lovelace` todavía apuntan a `switch.sonoff_100223d53f_4`
+  (tarjetas viejas de la resistencia de cocina).
+- Al 19/12 la placa estaba sin conexión en HA desde el 18/12 11:03 (enchufada pero sin Wi-Fi).
+- Diagrama de cableado de una placa de relés de 4 canales a tomas: `tareas/luces-navidad/`.
