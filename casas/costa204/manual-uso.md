@@ -679,7 +679,7 @@ a la lista del disparador.
 - Cámaras exteriores declaradas en Airbnb: patio trasero, lateral derecho y frente.
 - Check-in de 12:00 a 18:00; check-out antes de las 10:00. Llaveros: sobre la mesa del comedor,
   en el centro de mesa. Al irse, avisar por el chat para la lectura final del medidor.
-- Hay sábanas, toallas, papel higiénico y jabón de cortesía. La despensa es privada de los
+- Hay papel higiénico y jabón de cortesía (no hay sábanas ni toallas). La despensa es privada de los
   dueños; lo que pueden usar queda en los espacios comunes. Leña y carbón los traen los huéspedes.
 - Residuos: húmedos en bolsa negra lunes, miércoles y viernes desde las 7:30; reciclables secos
   en bolsa verde los lunes desde las 7:30.
