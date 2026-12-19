@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1040" viewBox="0 0 1200 1040" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1200" height="1040" fill="#ffffff"/>
+  <text x="600" y="32" text-anchor="middle" font-size="24" font-weight="bold" fill="#222">Placa relé 4 canales (DIY-AC04-EWL) → 4 tomas independientes a 220 V</text>
+
+  <!-- Placa -->
+  <rect x="300" y="100" width="810" height="210" rx="10" fill="#1f3b6f"/>
+  <text x="1095" y="125" text-anchor="end" font-size="15" fill="#fff">Placa Wi-Fi eWeLink · 4 relés de contacto seco</text>
+  <g font-size="16" fill="#1f3b6f" font-weight="bold" text-anchor="middle">
+    <rect x="390" y="135" width="100" height="70" rx="6" fill="#cfe3ff"/><text x="440" y="176">Relé 1</text>
+    <rect x="570" y="135" width="100" height="70" rx="6" fill="#cfe3ff"/><text x="620" y="176">Relé 2</text>
+    <rect x="750" y="135" width="100" height="70" rx="6" fill="#cfe3ff"/><text x="800" y="176">Relé 3</text>
+    <rect x="930" y="135" width="100" height="70" rx="6" fill="#cfe3ff"/><text x="980" y="176">Relé 4</text>
+  </g>
+  <!-- Bornera -->
+  <rect x="380" y="258" width="660" height="42" rx="4" fill="#2e7d32"/>
+  <g fill="#ddd" stroke="#555" stroke-width="2">
+    <circle cx="400" cy="280" r="9"/><circle cx="440" cy="280" r="9"/><circle cx="480" cy="280" r="9"/>
+    <circle cx="580" cy="280" r="9"/><circle cx="620" cy="280" r="9"/><circle cx="660" cy="280" r="9"/>
+    <circle cx="760" cy="280" r="9"/><circle cx="800" cy="280" r="9"/><circle cx="840" cy="280" r="9"/>
+    <circle cx="940" cy="280" r="9"/><circle cx="980" cy="280" r="9"/><circle cx="1020" cy="280" r="9"/>
+  </g>
+  <g font-size="12" fill="#222" font-weight="bold">
+    <text x="394" y="326" text-anchor="end">NO1</text><text x="440" y="326" text-anchor="middle">COM1</text><text x="480" y="326" text-anchor="middle" fill="#999">NC1</text>
+    <text x="574" y="326" text-anchor="end">NO2</text><text x="620" y="326" text-anchor="middle">COM2</text><text x="660" y="326" text-anchor="middle" fill="#999">NC2</text>
+    <text x="754" y="326" text-anchor="end">NO3</text><text x="800" y="326" text-anchor="middle">COM3</text><text x="840" y="326" text-anchor="middle" fill="#999">NC3</text>
+    <text x="934" y="326" text-anchor="end">NO4</text><text x="980" y="326" text-anchor="middle">COM4</text><text x="1020" y="326" text-anchor="middle" fill="#999">NC4</text>
+  </g>
+  <text x="1060" y="350" text-anchor="end" font-size="13" fill="#999">NC: no se usan</text>
+
+  <!-- Cables de alimentación de la placa (pigtail) -->
+  <path d="M330 100 V70 H130 V238" fill="none" stroke="#8b4513" stroke-width="5"/>
+  <path d="M360 100 V50 H1160 V760" fill="none" stroke="#1e6fd9" stroke-width="5"/>
+  <text x="372" y="66" font-size="13" fill="#8b4513">marrón de la placa (entrada L)</text>
+  <text x="820" y="68" font-size="13" fill="#1e6fd9">azul de la placa (entrada N)</text>
+
+  <!-- Fase a los COM -->
+  <path d="M130 545 V238 H980" fill="none" stroke="#8b4513" stroke-width="5"/>
+  <g stroke="#8b4513" stroke-width="5">
+    <line x1="440" y1="238" x2="440" y2="272"/><line x1="620" y1="238" x2="620" y2="272"/>
+    <line x1="800" y1="238" x2="800" y2="272"/><line x1="980" y1="238" x2="980" y2="272"/>
+  </g>
+  <g fill="#8b4513"><circle cx="440" cy="238" r="5"/><circle cx="620" cy="238" r="5"/><circle cx="800" cy="238" r="5"/></g>
+  <text x="520" y="230" font-size="13" fill="#fff">fase a los 4 COM (puentes)</text>
+
+  <!-- NO a cada toma -->
+  <g stroke="#c0392b" stroke-width="5">
+    <line x1="400" y1="289" x2="400" y2="491"/><line x1="580" y1="289" x2="580" y2="491"/>
+    <line x1="760" y1="289" x2="760" y2="491"/><line x1="940" y1="289" x2="940" y2="491"/>
+  </g>
+  <text x="408" y="410" font-size="13" fill="#c0392b">NO → L toma</text>
+
+  <!-- Wago L -->
+  <rect x="116" y="226" width="28" height="24" rx="3" fill="#f39c12" stroke="#7a4b00"/>
+  <text x="112" y="221" text-anchor="end" font-size="12" fill="#7a4b00">Wago</text>
+
+  <!-- Enchufe / cable -->
+  <rect x="20" y="525" width="62" height="70" rx="8" fill="#444"/>
+  <rect x="8" y="538" width="14" height="5" fill="#bbb"/><rect x="8" y="577" width="14" height="5" fill="#bbb"/><rect x="4" y="557" width="18" height="6" fill="#bbb"/>
+  <text x="20" y="622" font-size="13" fill="#222">Cable de</text>
+  <text x="20" y="638" font-size="13" fill="#222">alimentación</text>
+  <path d="M82 545 H130" fill="none" stroke="#8b4513" stroke-width="5"/>
+  <path d="M82 560 H110 V760 H1160" fill="none" stroke="#1e6fd9" stroke-width="5"/>
+  <path d="M82 575 H100 V800 H1030" fill="none" stroke="#2e9e3e" stroke-width="5"/>
+  <path d="M82 575 H100 V800 H1030" fill="none" stroke="#f1c40f" stroke-width="5" stroke-dasharray="8 8"/>
+  <text x="140" y="420" font-size="14" font-weight="bold" fill="#8b4513">FASE (L)</text>
+  <text x="140" y="752" font-size="14" font-weight="bold" fill="#1e6fd9">NEUTRO (N) — a todas las tomas</text>
+  <text x="140" y="826" font-size="14" font-weight="bold" fill="#2e7d32">TIERRA — a todas las tomas</text>
+
+  <!-- Tomas -->
+  <g id="tomas">
+    <!-- toma template drawn 4 times -->
+  </g>
+  <g font-size="15" font-weight="bold" fill="#222" text-anchor="middle">
+    <text x="440" y="472">Toma 1</text><text x="620" y="472">Toma 2</text><text x="800" y="472">Toma 3</text><text x="980" y="472">Toma 4</text>
+  </g>
+  <g fill="#f4f4f4" stroke="#888" stroke-width="2">
+    <rect x="360" y="480" width="140" height="150" rx="10"/><rect x="540" y="480" width="140" height="150" rx="10"/>
+    <rect x="720" y="480" width="140" height="150" rx="10"/><rect x="900" y="480" width="140" height="150" rx="10"/>
+  </g>
+  <!-- caras de enchufe -->
+  <g fill="#fff" stroke="#999" stroke-width="2">
+    <circle cx="440" cy="555" r="30"/><circle cx="620" cy="555" r="30"/><circle cx="800" cy="555" r="30"/><circle cx="980" cy="555" r="30"/>
+  </g>
+  <g stroke="#333" stroke-width="4" stroke-linecap="round">
+    <line x1="425" y1="562" x2="431" y2="550"/><line x1="455" y1="562" x2="449" y2="550"/><line x1="440" y1="530" x2="440" y2="542"/>
+    <line x1="605" y1="562" x2="611" y2="550"/><line x1="635" y1="562" x2="629" y2="550"/><line x1="620" y1="530" x2="620" y2="542"/>
+    <line x1="785" y1="562" x2="791" y2="550"/><line x1="815" y1="562" x2="809" y2="550"/><line x1="800" y1="530" x2="800" y2="542"/>
+    <line x1="965" y1="562" x2="971" y2="550"/><line x1="995" y1="562" x2="989" y2="550"/><line x1="980" y1="530" x2="980" y2="542"/>
+  </g>
+  <!-- bornes de cada toma -->
+  <g stroke="#555" stroke-width="2">
+    <circle cx="400" cy="499" r="8" fill="#c0392b"/><circle cx="580" cy="499" r="8" fill="#c0392b"/><circle cx="760" cy="499" r="8" fill="#c0392b"/><circle cx="940" cy="499" r="8" fill="#c0392b"/>
+    <circle cx="430" cy="612" r="8" fill="#1e6fd9"/><circle cx="610" cy="612" r="8" fill="#1e6fd9"/><circle cx="790" cy="612" r="8" fill="#1e6fd9"/><circle cx="970" cy="612" r="8" fill="#1e6fd9"/>
+    <circle cx="470" cy="612" r="8" fill="#2e9e3e"/><circle cx="650" cy="612" r="8" fill="#2e9e3e"/><circle cx="830" cy="612" r="8" fill="#2e9e3e"/><circle cx="1010" cy="612" r="8" fill="#2e9e3e"/>
+  </g>
+  <g font-size="11" fill="#333" font-weight="bold">
+    <text x="412" y="503">L</text><text x="592" y="503">L</text><text x="772" y="503">L</text><text x="952" y="503">L</text>
+    <text x="426" y="600" text-anchor="middle">N</text><text x="606" y="600" text-anchor="middle">N</text><text x="786" y="600" text-anchor="middle">N</text><text x="966" y="600" text-anchor="middle">N</text>
+    <text x="470" y="600" text-anchor="middle">⏚</text><text x="650" y="600" text-anchor="middle">⏚</text><text x="830" y="600" text-anchor="middle">⏚</text><text x="1010" y="600" text-anchor="middle">⏚</text>
+  </g>
+  <!-- neutro a cada toma -->
+  <g stroke="#1e6fd9" stroke-width="5">
+    <line x1="430" y1="620" x2="430" y2="760"/><line x1="610" y1="620" x2="610" y2="760"/>
+    <line x1="790" y1="620" x2="790" y2="760"/><line x1="970" y1="620" x2="970" y2="760"/>
+  </g>
+  <g fill="#1e6fd9"><circle cx="430" cy="760" r="5"/><circle cx="610" cy="760" r="5"/><circle cx="790" cy="760" r="5"/><circle cx="970" cy="760" r="5"/></g>
+  <!-- tierra a cada toma (salta sobre el neutro) -->
+  <g fill="none" stroke-width="5">
+    <path d="M470 620 V750 A10 10 0 0 1 470 770 V800" stroke="#2e9e3e"/>
+    <path d="M650 620 V750 A10 10 0 0 1 650 770 V800" stroke="#2e9e3e"/>
+    <path d="M830 620 V750 A10 10 0 0 1 830 770 V800" stroke="#2e9e3e"/>
+    <path d="M1010 620 V750 A10 10 0 0 1 1010 770 V800" stroke="#2e9e3e"/>
+    <path d="M470 620 V750 A10 10 0 0 1 470 770 V800" stroke="#f1c40f" stroke-dasharray="8 8"/>
+    <path d="M650 620 V750 A10 10 0 0 1 650 770 V800" stroke="#f1c40f" stroke-dasharray="8 8"/>
+    <path d="M830 620 V750 A10 10 0 0 1 830 770 V800" stroke="#f1c40f" stroke-dasharray="8 8"/>
+    <path d="M1010 620 V750 A10 10 0 0 1 1010 770 V800" stroke="#f1c40f" stroke-dasharray="8 8"/>
+  </g>
+  <g fill="#2e7d32"><circle cx="470" cy="800" r="5"/><circle cx="650" cy="800" r="5"/><circle cx="830" cy="800" r="5"/></g>
+
+  <!-- Notas -->
+  <rect x="20" y="855" width="1160" height="170" rx="10" fill="#fff8e1" stroke="#e0c060"/>
+  <g font-size="15" fill="#222">
+    <text x="40" y="884"><tspan font-weight="bold">Todo sin tensión.</tspan> Los cables que se cruzan con un “saltito” no se tocan; los puntos son empalmes.</text>
+    <text x="40" y="910"><tspan font-weight="bold">Tomas dobles Jeluz:</tspan> los 2 enchufes de un módulo comparten el borne L → cada módulo doble es <tspan font-weight="bold">1 canal</tspan>.</text>
+    <text x="40" y="934">Para 4 luces independientes: 4 tomas simples, o separar el puente de fase del módulo si lo trae.</text>
+    <text x="40" y="960"><tspan font-weight="bold">Carga:</tspan> 10 A por relé, pero el total no puede pasar lo que aguanta el cable/enchufe de entrada (~10 A).</text>
+    <text x="40" y="986"><tspan font-weight="bold">Afuera:</tspan> caja estanca y disyuntor diferencial. Cerrar la tapa de la placa antes de enchufar.</text>
+    <text x="40" y="1012"><tspan font-weight="bold">eWeLink:</tspan> configurar “estado al encender” = apagado, así no se prenden solas tras un corte.</text>
+  </g>
+</svg>
