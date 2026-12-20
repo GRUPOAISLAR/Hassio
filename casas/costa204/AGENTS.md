@@ -374,12 +374,13 @@ Los archivos de configuración de esta casa que se versionen van en `casas/costa
 - `automation.termotanque_lavadero_aviso_si_esta_prendido_y_no_calienta`: a las 14:00 y 21:00, si está prendido hace
   más de 12 h y consumió menos de 0,1 kWh en el día, avisa por Telegram.
 
-- **Fuera de servicio desde el 20/12/2026 (hasta nuevo aviso):** la inmobiliaria desenchufó el controlador
-  (enchufe Tuya). En HA se deshabilitó el equipo "Termotanque Lavadero" (Tuya, desaparecen
+- **Sin control desde el 20/12/2026 (hasta nuevo aviso):** la inmobiliaria sacó el controlador (enchufe Tuya) y
+  el termotanque quedó **conectado directo, siempre prendido**: calienta, pero HA no lo mide ni lo puede apagar
+  (ni el modo Ausente, ni el limitador de potencia, ni el modo corte). Para apagarlo hay que bajar la térmica
+  "Termotanque y tomas del lavadero". En HA se deshabilitó el equipo "Termotanque Lavadero" (Tuya, desaparecen
   `switch.termotanque_lavadero1_socket_1` y sus sensores), se apagó el aviso de "prendido y no calienta" y se lo
-  sacó del vigilante de equipos desconectados. El agua caliente queda a cargo del termotanque de la suite
-  (`switch.termotanque_habitacion_principal`). Para volver: habilitar el equipo, prender el aviso y sumarlo de nuevo
-  al vigilante (disparadores y `vigilados`).
+  sacó del vigilante de equipos desconectados. Para volver: reponer el enchufe, habilitar el equipo, prender el
+  aviso y sumarlo de nuevo al vigilante (disparadores y `vigilados`).
 
 ## Panel de energía (10/12/2026)
 
