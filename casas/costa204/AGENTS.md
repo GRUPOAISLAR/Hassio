@@ -372,6 +372,9 @@ Los archivos de configuración de esta casa que se versionen van en `casas/costa
   (máx. 25). Solo con luz de red, sin minutos extra (el flotante Tuya está desconectado), y avisa por Telegram
   siempre, también cuando no llena. Referencias: evaporación ~6 mm/día; el 27/10 tardó ~18 min de "muy baja" a
   normal. Ajustar los minutos según cómo la vean Matías o la inmobiliaria.
+  `automation.pileta_aviso_si_sigue_seca_despues_del_llenado_de_madrugada` controla el resultado: si la primera
+  medición de la cámara entre 06:00 y 13:00 da `seco` el día que llenó de madrugada, avisa por Telegram (una vez
+  por día).
 
 ## Termotanque del lavadero sin calentar (06/12/2026)
 
