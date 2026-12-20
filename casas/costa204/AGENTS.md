@@ -364,6 +364,13 @@ Los archivos de configuración de esta casa que se versionen van en `casas/costa
 - Apagadas: `automation.pileta_llenado_por_camara_sensor_tuya`, `automation.aviso_skimmer_bajo` y
   `automation.pileta_prueba_de_nivel_diaria_09_00`. Para volver: apagar el booleano y prender esas tres.
 
+- **Llenado de madrugada (20/12/2026):** Matías no recomienda llenar todo el tiempo (rebalse = verdín en la Bali),
+  pero sí de madrugada. `automation.pileta_llenado_de_madrugada_04_00` corre `script.pileta_llenar_minutos` a las
+  04:00 durante `input_number.pileta_minutos_de_llenado_de_madrugada` minutos (arranca en 5; en 0 no llena), solo
+  con luz de red, y avisa por Telegram. Es por tiempo fijo: el flotante Tuya está desconectado y la cámara del canal
+  no sirve con la canaleta cerrada. Referencias: evaporación ~6 mm/día; el 27/10 tardó ~18 min de "muy baja" a
+  normal. Ajustar los minutos según cómo la vean Matías o la inmobiliaria.
+
 ## Termotanque del lavadero sin calentar (06/12/2026)
 
 - Del 30/11 13:09 al 06/12 el enchufe Tuya (`switch.termotanque_lavadero1_socket_1`) estuvo prendido pero el
