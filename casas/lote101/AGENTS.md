@@ -300,3 +300,9 @@ Los archivos de configuración de esta casa que se versionen van en `casas/lote1
   hay otra válvula abierta (incluida la del llenado de pileta) ni riego en curso.
 - `script.riego_frente_corto` y `script.riego_frente_y_fondo_periodico` cierran la manguera al empezar. "Riego: cerrar
   válvulas que quedaron abiertas" y "Bomba Sumergible · Seguridad marcha en seco" no actúan con la manguera abierta.
+- Manguera desde la app (22/12/2026): tarjeta "Manguera" en `lote101-nuevo` → Exterior → Riego. Tocar =
+  `script.manguera_usar` (corta riegos, cierra riego frente/fondo y subida de tanque, abre la manguera, prende la
+  bomba); mantener = `script.manguera_cerrar`. Si hay riego, subida de tanque o llenado de pileta en curso, el script
+  pregunta antes por notificación a `notify.mobile_app_gboneplus15` ("Usar manguera" / "Dejar como está"; 3 min, sin
+  respuesta no hace nada). La tarjeta no tiene botón de abrir directo a propósito: abrir la válvula sola desde HA no
+  prende la bomba.
