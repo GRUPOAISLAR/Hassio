@@ -115,6 +115,13 @@ Los archivos de configuración de esta casa que se versionen van en `casas/lote1
   `script.riego_frente_corto` (solo frente, `input_number.riego_frente_extra_minutos` = 6 min).
   Respeta "saltar riego hoy", bloqueo y previsión de lluvia, corte de luz y riego en curso.
 - El riego semanal (`schedule.riego_semanal` → `script.riego_frente_y_fondo_periodico`) sigue igual.
+- 22/12/2026: `sensor.lluvia_acumulada_24h` (YAML, sin unique_id) suma las muestras de
+  `sensor.openweathermap_rain`, que es **intensidad en mm/h** cada ~10 min: sobrestima ~6 veces (marcó
+  333 mm con un evento que OWM estimaba en ~40 mm). Con eso `binary_sensor.bloqueo_por_lluvia` frena el
+  riego programado y el extra del frente. OWM es un modelo, no un pluviómetro.
+- `automation.modo_hogar_aplicar_cambio` (22/12/2026): solo prende `filtrado_de_pileta_..._3` y el riego
+  programado; se quitaron referencias a automatizaciones del colector que ya no existen. El colector y el
+  filtrado los maneja `automation.pileta_calentamiento_solar_filtrado`, independiente del modo.
 
 ## Vigilante de equipos desconectados (01/12/2026)
 
