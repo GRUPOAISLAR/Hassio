@@ -310,6 +310,11 @@ Los archivos de configuración de esta casa que se versionen van en `casas/costa
 
 - `input_select.modo_casa` tenía `initial: Presente`, así que cada reinicio de HA pisaba el modo; se quitó
   y ahora restaura el último valor (importante con inquilinos).
+- 22/12/2026: quedaba el mismo problema por otro lado. `input_text.modo_casa_persistente` (lo usa
+  `automation.modo_casa_restaurar_tras_reinicio`) tenía `initial: Ausente`: en el reinicio del 21/12 07:57
+  volvió a Ausente y la automatización pasó la casa de Inquilino a Ausente con huéspedes adentro
+  (`automation.ventiladores_apagar_con_la_casa_en_modo_ausente` les apagó los ventiladores cada 15 min y
+  se apagó el termotanque HP). Se quitó el `initial`. Ningún auxiliar de modo debe tener `initial`.
 - `automation.startup_restaurar_modo_climatizacion_invierno` forzaba Invierno en cada reinicio; ahora
   solo lo hace de abril a octubre.
 - `script.bienvenida_inquilino`: si `input_text.inquilino_nombre` es el nombre de la reserva
