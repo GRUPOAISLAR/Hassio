@@ -272,3 +272,24 @@ Los archivos de configuración de esta casa que se versionen van en `casas/lote1
   (10022cf487) desde al menos el 10/12. El 19/12 se actualizó a 3.13.3 desde el Marketplace (HACS),
   con backup previo; después del reinicio las dos placas volvieron a tener entidades y responden.
 - Diagrama de cableado de una placa de relés de 4 canales a tomas: `tareas/luces-navidad/`.
+
+## Electroválvula de la manguera con Tuya Local (22/12/2026)
+
+- Equipo Tuya Wi-Fi "Smart Valve Controller" (id `eb77f30ab75e9897a76fia`, MAC D8-FC-92-67-93-90, IP
+  192.168.68.188; conviene reservarla en el Deco). Usa **protocolo Tuya 3.5**: LocalTuya (rospogrigio) llega
+  solo hasta 3.4 y no la descubre.
+- Se instaló **Tuya Local** (make-all/tuya-local) desde el Marketplace como repositorio personalizado, junto a
+  Tuya (nube), LocalTuya y LocalTuya RC, sin tocarlos. Se agregó con el modo "SmartLife cloud-assisted"
+  (código de usuario de la app + QR), que trae id y clave local solos. La clave nunca se pide por chat.
+- Entidades locales: `valve.exterior_electrovalvula_manguera` (área Exterior),
+  `select.exterior_electrovalvula_manguera_initial_state`, `time.exterior_electrovalvula_manguera_timer`.
+  DPs: 1 = abierta/cerrada, 7 = temporizador, 14 = estado al volver la luz.
+- El dispositivo de la nube (Tuya oficial, `switch.smart_valve_controller_switch`) quedó **deshabilitado** para
+  no duplicar.
+- Si el formulario dice "no se puede conectar": con los mismos datos la conexión anduvo desde la terminal
+  (tinytuya, 3.5 OK; 3.4 y 3.3 fallan). Suele ser la app conectada al equipo en ese momento: cerrarla y
+  reintentar con 3.5.
+- En el Deco aparecen varios "lwip0" (módulos Tuya/BK): la válvula es la de MAC D8-FC-…, no las 50-8B-B9-….
+- Aviso de reparación "LC: Auto-reposición 8 AM usa una acción desconocida" (`pyscript.lc_auto_reposicion`):
+  aparece cuando pyscript tarda en cargar al iniciar HA; el servicio existe y la automatización corrió el 22/12
+  a las 8:00. Se puede descartar.
