@@ -115,10 +115,24 @@ Los archivos de configuración de esta casa que se versionen van en `casas/lote1
   `script.riego_frente_corto` (solo frente, `input_number.riego_frente_extra_minutos` = 6 min).
   Respeta "saltar riego hoy", bloqueo y previsión de lluvia, corte de luz y riego en curso.
 - El riego semanal (`schedule.riego_semanal` → `script.riego_frente_y_fondo_periodico`) sigue igual.
-- 22/12/2026: `sensor.lluvia_acumulada_24h` (YAML, sin unique_id) suma las muestras de
-  `sensor.openweathermap_rain`, que es **intensidad en mm/h** cada ~10 min: sobrestima ~6 veces (marcó
-  333 mm con un evento que OWM estimaba en ~40 mm). Con eso `binary_sensor.bloqueo_por_lluvia` frena el
-  riego programado y el extra del frente. OWM es un modelo, no un pluviómetro.
+- Lluvia en 24 h (corregido el 22/12/2026, en `configuration.yaml`): `sensor.openweathermap_rain` es
+  **intensidad en mm/h**, no mm. Antes `sensor.lluvia_acumulada_24h` sumaba las muestras cada ~10 min y
+  sobrestimaba ~6 veces (marcó 333 mm con un evento que OWM estimaba en ~40 mm). Ahora:
+  `sensor.lluvia_acumulada_owm` (plataforma `integration`, Riemann `left`, `max_sub_interval` 10 min)
+  integra la intensidad → mm acumulados, y `sensor.lluvia_acumulada_24h` (statistics `change`, 24 h)
+  da los mm reales de las últimas 24 h. Mismo entity_id, así que bloqueo, "Listo para regar" y las
+  automatizaciones no cambiaron. OWM es un modelo, no un pluviómetro. Copia del archivo previo:
+  `configuration.yaml.bak.20261222_lluvia`.
+- Umbral de lluvia por estación: `input_number.umbral_lluvia_verano_mm` (12 mm) y
+  `input_number.umbral_lluvia_invierno_mm` (5 mm). `automation.riego_umbral_de_lluvia_segun_modo_hogar`
+  copia el que corresponde a `input_number.umbral_lluvia_mm` (el que usan los templates): ❄️ Invierno →
+  invierno; 🌞 Verano y ✈️ Vacaciones → verano. Corre al cambiar el modo, al tocar un umbral y al iniciar
+  HA. `umbral_lluvia_mm` ya no tiene `initial` (lo volvía a 12 en cada reinicio). Para ajustar, tocar el
+  de la estación, no `umbral_lluvia_mm`.
+- Editar YAML de Lote 101 desde un agente: el File editor no acepta el archivo entero en una llamada
+  (~29 KB); funcionó aplicar los cambios con un script corto por la terminal (app Advanced SSH & Web
+  Terminal, websocket `tty`), con copia `.bak` y `ha core check` antes. El check informa un error viejo
+  y ajeno (`allowlist_external_dirs` → `/media/capturas_foscam`).
 - `automation.modo_hogar_aplicar_cambio` (22/12/2026): solo prende `filtrado_de_pileta_..._3` y el riego
   programado; se quitaron referencias a automatizaciones del colector que ya no existen. El colector y el
   filtrado los maneja `automation.pileta_calentamiento_solar_filtrado`, independiente del modo.
