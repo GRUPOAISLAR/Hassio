@@ -293,3 +293,10 @@ Los archivos de configuración de esta casa que se versionen van en `casas/lote1
 - Aviso de reparación "LC: Auto-reposición 8 AM usa una acción desconocida" (`pyscript.lc_auto_reposicion`):
   aparece cuando pyscript tarda en cargar al iniciar HA; el servicio existe y la automatización corrió el 22/12
   a las 8:00. Se puede descartar.
+- Uso de la manguera (22/12/2026): `automation.manguera_al_abrirla_desde_la_canilla_prender_la_bomba_y_cerrar_el_resto`.
+  Si la válvula se abre **desde fuera de HA** (contexto sin usuario ni automatización padre: botón de la canilla; la app
+  Smart Life no se distingue del botón), corta los scripts de riego en curso, cierra riego frente, riego fondo y
+  subida de tanque y prende `switch.bomba_sumergible`. Abierta desde HA no hace nada. Al cerrarse, apaga la bomba si no
+  hay otra válvula abierta (incluida la del llenado de pileta) ni riego en curso.
+- `script.riego_frente_corto` y `script.riego_frente_y_fondo_periodico` cierran la manguera al empezar. "Riego: cerrar
+  válvulas que quedaron abiertas" y "Bomba Sumergible · Seguridad marcha en seco" no actúan con la manguera abierta.
