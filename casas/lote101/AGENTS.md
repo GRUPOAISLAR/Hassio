@@ -308,3 +308,8 @@ Los archivos de configuración de esta casa que se versionen van en `casas/lote1
   prende la bomba.
 - Corte automático de la manguera (22/12/2026): la misma automatización cierra la válvula si lleva 30 min abierta
   (abierta por cualquier vía) y avisa por Telegram; al cerrarse, la rama de cierre apaga la bomba.
+- Prueba del 22/12/2026 20:22: la manguera abrió pero la bomba no, porque la placa del riego (Tasmota, MAC
+  78:EE:4C:02:6B:D0, última IP 192.168.68.181) estaba **sin conexión desde ~19:29**: no responde ping ni MQTT, y el
+  LWT retenido seguía diciendo "Online", así que HA mostraba las salidas en `off` (no `unavailable`) y el vigilante no
+  avisó. `script.manguera_usar` ahora prende la bomba primero y solo abre la manguera si la bomba confirma en 15 s; si
+  no, avisa al celular.
