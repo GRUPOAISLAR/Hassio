@@ -306,3 +306,5 @@ Los archivos de configuración de esta casa que se versionen van en `casas/lote1
   pregunta antes por notificación a `notify.mobile_app_gboneplus15` ("Usar manguera" / "Dejar como está"; 3 min, sin
   respuesta no hace nada). La tarjeta no tiene botón de abrir directo a propósito: abrir la válvula sola desde HA no
   prende la bomba.
+- Corte automático de la manguera (22/12/2026): la misma automatización cierra la válvula si lleva 30 min abierta
+  (abierta por cualquier vía) y avisa por Telegram; al cerrarse, la rama de cierre apaga la bomba.
