@@ -322,3 +322,9 @@ Los archivos de configuración de esta casa que se versionen van en `casas/lote1
   corren en HA pero no riegan (ej. riego frente corto del 23/12 07:30).
 - Prueba OK el 23/12/2026 10:03: `script.manguera_usar` prendió la bomba y abrió la manguera; `script.manguera_cerrar`
   cerró la válvula y la automatización apagó la bomba.
+- Aviso de placa caída (23/12/2026): como el LWT retenido puede quedar en "Online" con la placa muerta, la conexión se
+  mide por telemetría. `binary_sensor.placa_riego_conectada` (helper de plantilla, clase connectivity) está `on` si
+  `sensor.placa_riego_y_filtrado_pileta_esp32_temperature` reportó hace menos de 15 min (Tasmota manda telemetría cada
+  ~5 min). `automation.placa_del_riego_aviso_de_desconexion` avisa por Telegram si queda `off` 10 min (o sea, ~25 min
+  sin datos) y avisa cuando vuelve, solo si estuvo caída más de 25 min. Tras un reinicio de HA el sensor queda `off`
+  hasta la primera telemetría; el `for: 10 min` evita falsos avisos.
