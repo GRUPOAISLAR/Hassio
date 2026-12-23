@@ -313,3 +313,12 @@ Los archivos de configuración de esta casa que se versionen van en `casas/lote1
   LWT retenido seguía diciendo "Online", así que HA mostraba las salidas en `off` (no `unavailable`) y el vigilante no
   avisó. `script.manguera_usar` ahora prende la bomba primero y solo abre la manguera si la bomba confirma en 15 s; si
   no, avisa al celular.
+- Causa real de esa caída (aclarada el 23/12/2026): después del corte de luz de las 19:31 la placa volvió, pero
+  **el Deco la tenía bloqueada** ("El cliente está bloqueado" en la ficha del cliente): se engancha al Wi-Fi pero no
+  pasa tráfico. Al desbloquearla, además, su IP vieja (.181) ya la tenía un Shelly Dimmer 2 (MAC EC-64-C9-…), así que
+  seguía sin hablar. Se reconectó a MQTT el 23/12 a las 09:37 con **IP 192.168.68.178**. Conviene reservarle esa IP en
+  el Deco. Si la placa "desaparece": mirar primero en la app del Deco si figura bloqueada y qué IP tiene
+  (`device_tracker.estar_deco_placa_riego` muestra IP y si está conectada). Con la placa caída, los riegos programados
+  corren en HA pero no riegan (ej. riego frente corto del 23/12 07:30).
+- Prueba OK el 23/12/2026 10:03: `script.manguera_usar` prendió la bomba y abrió la manguera; `script.manguera_cerrar`
+  cerró la válvula y la automatización apagó la bomba.
