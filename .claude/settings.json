@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash",
+      "Edit",
+      "Write",
+      "Read",
+      "Glob",
+      "Grep",
+      "WebFetch",
+      "WebSearch",
+      "mcp__Hassio_Admin",
+      "mcp__Hassio_Costa_204",
+      "mcp__Home_Assistant",
+      "mcp__Notion",
+      "mcp__claude-code-remote"
+    ]
+  }
+}
